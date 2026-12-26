@@ -1,5 +1,6 @@
 package com.culturalflashcards.app.utilities;
 
+import com.culturalflashcards.app.database.CulturalRepository;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.QuizQuestion;
 
@@ -121,11 +122,13 @@ public class DailyChallengeManager {
      * Awards points only if today's challenge has not already been completed.
      * Returns the actual points awarded (0 if already claimed today).
      */
-    public int claimRewardIfEligible(PreferenceManager prefs, String dateKey, int earnedPoints) {
-        if (prefs == null || dateKey == null) {
+    public int claimRewardIfEligible(CulturalRepository repository, String dateKey,
+                                     int correctCount, int totalQuestions, int earnedPoints) {
+        if (repository == null || dateKey == null) {
             return 0;
         }
-        boolean newlyRecorded = prefs.recordDailyChallengeCompletion(dateKey, earnedPoints);
+        boolean newlyRecorded = repository.recordDailyChallengeCompletion(
+                dateKey, correctCount, totalQuestions, earnedPoints);
         return newlyRecorded ? Math.max(0, earnedPoints) : 0;
     }
 }

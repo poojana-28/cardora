@@ -13,10 +13,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.culturalflashcards.app.R;
 import com.culturalflashcards.app.adapters.QuizOptionAdapter;
+import com.culturalflashcards.app.database.CulturalRepository;
 import com.culturalflashcards.app.databinding.ActivityDailyChallengeBinding;
 import com.culturalflashcards.app.models.QuizQuestion;
+import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.DailyChallengeManager;
-import com.culturalflashcards.app.utilities.PreferenceManager;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -31,7 +32,7 @@ import java.util.Random;
 public class DailyChallengeActivity extends AppCompatActivity {
 
     private ActivityDailyChallengeBinding binding;
-    private PreferenceManager preferenceManager;
+    private CulturalRepository repository;
     private DailyChallengeManager challengeManager;
     private QuizOptionAdapter optionAdapter;
 
@@ -56,7 +57,7 @@ public class DailyChallengeActivity extends AppCompatActivity {
             return insets;
         });
 
-        preferenceManager = new PreferenceManager(this);
+        repository = CulturalRepository.getInstance(this);
         challengeManager = new DailyChallengeManager();
         todayKey = DailyChallengeManager.getTodayDateKey();
 
@@ -75,16 +76,16 @@ public class DailyChallengeActivity extends AppCompatActivity {
     }
 
     private void refreshIntroState() {
-        boolean completedToday = todayKey.equals(preferenceManager.getLastChallengeDate());
+        boolean completedToday = repository.isDailyChallengeCompleted(todayKey);
         binding.tvChallengeTotalPointsHeader.setText(
-                "Total: " + preferenceManager.getTotalPoints() + " pts");
+                "Total: " + repository.getTotalPoints() + " pts");
 
         if (completedToday) {
             binding.tvChallengeStatusBadge.setText(R.string.daily_challenge_status_done);
             binding.cardAlreadyCompleted.setVisibility(View.VISIBLE);
             binding.tvAlreadyCompletedMsg.setText(
                     getString(R.string.daily_challenge_already_claimed)
-                            + " (+" + preferenceManager.getLastChallengePoints() + " pts earned today)");
+                            + " (+" + repository.getDailyChallengePointsForDate(todayKey) + " pts earned today)");
             binding.btnStartDailyChallenge.setEnabled(false);
             binding.btnStartDailyChallenge.setAlpha(0.5f);
         } else {
@@ -96,7 +97,7 @@ public class DailyChallengeActivity extends AppCompatActivity {
     }
 
     private void startChallenge() {
-        if (todayKey.equals(preferenceManager.getLastChallengeDate())) {
+        if (repository.isDailyChallengeCompleted(todayKey)) {
             refreshIntroState();
             return;
         }
@@ -200,13 +201,14 @@ public class DailyChallengeActivity extends AppCompatActivity {
 
     private void showResultScreen() {
         int awarded = challengeManager.claimRewardIfEligible(
-                preferenceManager, todayKey, sessionPoints);
+                repository, todayKey, correctCount, questions.size(), sessionPoints);
+        AchievementManager.evaluateAndSync(repository.getUserProgress(), repository);
 
         binding.layoutChallengeActive.setVisibility(View.GONE);
         binding.cardChallengeResult.setVisibility(View.VISIBLE);
 
         binding.tvChallengeEarnedPoints.setText("+" + awarded);
-        binding.tvChallengeTotalPoints.setText(String.valueOf(preferenceManager.getTotalPoints()));
+        binding.tvChallengeTotalPoints.setText(String.valueOf(repository.getTotalPoints()));
 
         int achievementRes;
         if (correctCount == questions.size()) {

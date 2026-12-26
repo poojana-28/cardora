@@ -138,12 +138,12 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> {
         getBinding().tvFactBody.setText(dailyFact.getFact());
 
         // Daily challenge status
-        boolean challengeDone = DailyChallengeManager.getTodayDateKey()
-                .equals(getPreferenceManager().getLastChallengeDate());
+        boolean challengeDone = getRepository().isDailyChallengeCompleted(
+                DailyChallengeManager.getTodayDateKey());
         String statusLabel = getString(challengeDone
                 ? R.string.daily_challenge_status_done : R.string.daily_challenge_status_available);
         getBinding().tvHomeChallengeStatus.setText(
-                statusLabel.toUpperCase() + " • " + getPreferenceManager().getTotalPoints() + " PTS");
+                statusLabel.toUpperCase() + " • " + getRepository().getTotalPoints() + " PTS");
 
         // Continue learning card
         Flashcard nextCard = getRepository().getNextUnmasteredFlashcard();

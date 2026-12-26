@@ -7,12 +7,17 @@ public final class Constants {
 
     // Database
     public static final String DATABASE_NAME = "cultural_flashcards.db";
-    public static final int DATABASE_VERSION = 5;
+    public static final int DATABASE_VERSION = 6;
 
     public static final String TABLE_CATEGORIES = "categories";
     public static final String TABLE_FLASHCARDS = "flashcards";
+    public static final String TABLE_BOOKMARKS = "bookmarks";
     public static final String TABLE_PROGRESS = "user_progress";
     public static final String TABLE_QUIZ_HISTORY = "quiz_history";
+    public static final String TABLE_DAILY_CHALLENGES = "daily_challenges";
+    public static final String TABLE_ACHIEVEMENTS = "achievements";
+    public static final String TABLE_COMPLETED_LESSONS = "completed_lessons";
+    public static final String TABLE_EXPLORED_CATEGORIES = "explored_categories";
 
     // SharedPreferences
     public static final String PREFS_NAME = "cultural_flashcards_prefs";

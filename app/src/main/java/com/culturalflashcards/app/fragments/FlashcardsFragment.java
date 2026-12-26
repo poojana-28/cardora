@@ -85,7 +85,7 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
                     @Override
                     public void onCardViewed(Flashcard flashcard) {
                         getRepository().markFlashcardViewed(flashcard.getId());
-                        getPreferenceManager().markCategoryExplored(flashcard.getCategoryId());
+                        getRepository().markCategoryExplored(flashcard.getCategoryId());
                         lastDataVersion = getRepository().getDataVersion();
                     }
                 });

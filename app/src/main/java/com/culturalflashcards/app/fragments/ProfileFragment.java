@@ -138,7 +138,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
                 getString(R.string.profile_daily_goal_label) + ": "
                         + getPreferenceManager().getDailyGoal() + " cards");
 
-        int totalPoints = getPreferenceManager().getTotalPoints();
+        int totalPoints = getRepository().getTotalPoints();
         getBinding().tvProfileChallengePoints.setText(
                 getString(R.string.profile_stat_points) + ": " + totalPoints + " pts");
 
@@ -157,7 +157,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
         getBinding().progressProfileMastered.setProgress(masteryPercent);
 
         int totalGuides = getRepository().getLessons().size();
-        int completedGuides = Math.min(totalGuides, getPreferenceManager().getCompletedLessonsCount());
+        int completedGuides = Math.min(totalGuides, getRepository().getCompletedLessonsCount());
         int guidesPercent = totalGuides > 0 ? Math.round((completedGuides * 100f) / totalGuides) : 0;
         getBinding().tvProfileGuidesRatio.setText(
                 UiUtils.formatRatio(completedGuides, totalGuides)
@@ -177,8 +177,8 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
         getBinding().tvProfileLearningHistory.setText(
                 "Streak: " + progress.getStreakDays() + " day(s)"
-                        + " • Categories explored: " + getPreferenceManager().getExploredCategoriesCount() + " / 10"
-                        + " • Daily challenges: " + getPreferenceManager().getChallengesCompletedCount());
+                        + " • Categories explored: " + getRepository().getExploredCategoriesCount() + " / 10"
+                        + " • Daily challenges: " + getRepository().getChallengesCompletedCount());
 
         List<QuizResult> recentQuizzes = getRepository().getRecentQuizResults(QUIZ_HISTORY_LIMIT);
         quizHistoryAdapter.submitList(recentQuizzes);
@@ -186,7 +186,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
                 recentQuizzes.isEmpty() ? View.VISIBLE : View.GONE);
 
         List<Achievement> achievements = AchievementManager.evaluateAndSync(
-                progress, getPreferenceManager());
+                progress, getRepository());
         int unlockedCount = 0;
         for (Achievement badge : achievements) {
             if (badge.isUnlocked()) {

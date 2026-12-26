@@ -71,12 +71,7 @@ public class LearnFragment extends BaseFragment<FragmentLearnBinding> {
     }
 
     private void refreshCompletedState() {
-        Set<Long> completedIds = new HashSet<>();
-        for (LearnLesson lesson : allLessons) {
-            if (getPreferenceManager().isLessonCompleted(lesson.getId())) {
-                completedIds.add(lesson.getId());
-            }
-        }
+        Set<Long> completedIds = getRepository().getCompletedLessonIds();
         adapter.setCompletedLessonIds(completedIds);
     }
 

@@ -63,7 +63,7 @@ public class CategoryDetailActivity extends AppCompatActivity {
             finish();
             return;
         }
-        preferenceManager.markCategoryExplored(categoryId);
+        repository.markCategoryExplored(categoryId);
 
         binding.toolbarCategory.setNavigationOnClickListener(v ->
                 getOnBackPressedDispatcher().onBackPressed());

@@ -284,10 +284,10 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         getRepository().recordQuizResult(
                 selectedCategoryName, getDifficultyLabel(selectedDifficulty), score, total);
         if (score == total && total > 0) {
-            getPreferenceManager().markPerfectQuizAchieved();
+            getRepository().markPerfectQuizAchieved();
         }
         AchievementManager.evaluateAndSync(
-                getRepository().getUserProgress(), getPreferenceManager());
+                getRepository().getUserProgress(), getRepository());
 
         getBinding().layoutQuizContent.setVisibility(View.GONE);
         getBinding().layoutQuizResult.setVisibility(View.VISIBLE);

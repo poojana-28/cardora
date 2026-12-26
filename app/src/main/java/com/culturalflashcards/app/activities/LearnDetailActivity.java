@@ -106,8 +106,8 @@ public class LearnDetailActivity extends AppCompatActivity {
         updateCompletionUi();
 
         binding.btnLearnMarkCompleted.setOnClickListener(v -> {
-            boolean newState = !preferenceManager.isLessonCompleted(lesson.getId());
-            preferenceManager.setLessonCompleted(lesson.getId(), newState);
+            boolean newState = !repository.isLessonCompleted(lesson.getId());
+            repository.setLessonCompleted(lesson.getId(), newState);
             updateCompletionUi();
             UiUtils.showSnackbar(binding.getRoot(), getString(newState
                     ? R.string.learn_marked_completed_msg : R.string.learn_marked_incomplete_msg));
@@ -173,7 +173,7 @@ public class LearnDetailActivity extends AppCompatActivity {
     }
 
     private void updateCompletionUi() {
-        boolean completed = preferenceManager.isLessonCompleted(currentLesson.getId());
+        boolean completed = repository.isLessonCompleted(currentLesson.getId());
         binding.tvLearnDetailCompletedPill.setVisibility(completed ? View.VISIBLE : View.GONE);
         binding.btnLearnMarkCompleted.setText(
                 completed ? R.string.learn_completed_badge : R.string.learn_mark_completed);
