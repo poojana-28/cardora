@@ -139,7 +139,7 @@
     <string name="learn_marked_incomplete_msg">Marked as not completed.</string>
 
     <!-- Profile -->
-    <string name="profile_stats_title">Study Statistics</string>
+    <string name="profile_stats_title">Learning Progress</string>
     <string name="profile_settings_title">Preferences</string>
     <string name="profile_pronunciation">Show pronunciation hints</string>
     <string name="profile_reset_progress">Reset Study Progress</string>
@@ -147,6 +147,12 @@
     <string name="profile_stat_mastery">Mastery</string>
     <string name="profile_stat_quizzes">Quizzes</string>
     <string name="profile_stat_accuracy">Accuracy</string>
+    <string name="profile_stat_points">Challenge Points</string>
+    <string name="profile_stat_viewed">Flashcards Viewed</string>
+    <string name="profile_stat_completed">Flashcards Completed</string>
+    <string name="profile_stat_correct_answers">Correct Answers</string>
+    <string name="profile_stat_incorrect_answers">Incorrect Answers</string>
+    <string name="profile_stat_guides_completed">Learning Materials Explored</string>
     <string name="profile_daily_goal_label">Daily Goal</string>
     <string name="profile_saved_title">Bookmarked Flashcards</string>
     <string name="profile_saved_subtitle">Review your saved cultural terms anytime</string>

@@ -81,6 +81,12 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
                                 updatedState ? "Marked as mastered" : "Moved back to learning");
                         loadFlashcards(true);
                     }
+
+                    @Override
+                    public void onCardViewed(Flashcard flashcard) {
+                        getRepository().markFlashcardViewed(flashcard.getId());
+                        lastDataVersion = getRepository().getDataVersion();
+                    }
                 });
 
         lastPronunciationEnabled = getPreferenceManager().isShowPronunciationEnabled();

@@ -24,6 +24,7 @@ public class FlashcardDeckController {
     public interface OnDeckActionListener {
         void onToggleBookmark(Flashcard flashcard);
         void onToggleMastered(Flashcard flashcard);
+        default void onCardViewed(Flashcard flashcard) {}
     }
 
     private static final long FLIP_HALF_DURATION_MS = 170L;
@@ -197,6 +198,7 @@ public class FlashcardDeckController {
         if (card == null) {
             return;
         }
+        listener.onCardViewed(card);
 
         int total = cards.size();
         int displayPosition = currentIndex + 1;

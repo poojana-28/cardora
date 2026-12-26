@@ -88,6 +88,16 @@ public class PreferenceManager {
         return completed == null ? 0 : completed.size();
     }
 
+    public void resetLearningAndChallengeProgress() {
+        preferences.edit()
+                .remove(Constants.KEY_COMPLETED_LESSONS)
+                .remove(Constants.KEY_LAST_CHALLENGE_DATE)
+                .remove(Constants.KEY_LAST_CHALLENGE_POINTS)
+                .putInt(Constants.KEY_TOTAL_POINTS, 0)
+                .putInt(Constants.KEY_CHALLENGES_COMPLETED, 0)
+                .apply();
+    }
+
     /**
      * Atomically records daily challenge completion if not already claimed for dateKey.
      * Returns true if reward was newly recorded, false if already claimed for dateKey.

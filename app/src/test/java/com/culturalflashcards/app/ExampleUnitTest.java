@@ -44,9 +44,11 @@ public class ExampleUnitTest {
 
     @Test
     public void userProgress_calculatesMasteryAndAccuracy() {
-        UserProgress progress = new UserProgress(12, 6, 2, 3, 2, 8, 10, 0L);
-        assertEquals(50, progress.getMasteryPercent());
+        UserProgress progress = new UserProgress(40, 20, 10, 2, 3, 2, 8, 10, 0L);
+        assertEquals(50, progress.getViewedPercent());
+        assertEquals(25, progress.getMasteryPercent());
         assertEquals(80, progress.getQuizAccuracyPercent());
+        assertEquals(2, progress.getIncorrectAnswers());
 
         QuizResult result = new QuizResult(1L, "Indian Culture", "Easy", 5, 4, 1, 80, 1000L);
         assertEquals(5, result.getTotalQuestions());

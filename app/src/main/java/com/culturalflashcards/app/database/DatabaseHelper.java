@@ -42,6 +42,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_CARD_DIFFICULTY = "difficulty";
     private static final String COL_CARD_MASTERED = "mastered";
     private static final String COL_CARD_BOOKMARKED = "bookmarked";
+    private static final String COL_CARD_VIEWED = "viewed";
 
     // Progress columns
     private static final String COL_PROG_ID = "id";
@@ -95,6 +96,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_CARD_DIFFICULTY + " INTEGER NOT NULL DEFAULT 1, "
                 + COL_CARD_MASTERED + " INTEGER NOT NULL DEFAULT 0, "
                 + COL_CARD_BOOKMARKED + " INTEGER NOT NULL DEFAULT 0, "
+                + COL_CARD_VIEWED + " INTEGER NOT NULL DEFAULT 0, "
                 + "FOREIGN KEY(" + COL_CARD_CATEGORY_ID + ") REFERENCES "
                 + Constants.TABLE_CATEGORIES + "(" + COL_CAT_ID + ") ON DELETE CASCADE"
                 + ")");
@@ -262,6 +264,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows > 0;
     }
 
+    public boolean markFlashcardViewed(long flashcardId) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COL_CARD_VIEWED, 1);
+        int rows = db.update(Constants.TABLE_FLASHCARDS, cv,
+                COL_CARD_ID + " = ? AND " + COL_CARD_VIEWED + " = 0",
+                new String[]{String.valueOf(flashcardId)});
+        if (rows > 0) {
+            touchLastStudy(db);
+        }
+        return rows > 0;
+    }
+
     public void recordQuizResult(int correctCount, int totalCount) {
         recordQuizResult("All Categories", "Any Level", correctCount, totalCount);
     }
@@ -323,6 +338,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public UserProgress getUserProgress() {
         SQLiteDatabase db = getReadableDatabase();
         int totalCards = countRows(db, "SELECT COUNT(*) FROM " + Constants.TABLE_FLASHCARDS);
+        int viewedCards = countRows(db, "SELECT COUNT(*) FROM " + Constants.TABLE_FLASHCARDS
+                + " WHERE " + COL_CARD_VIEWED + " = 1");
         int masteredCards = countRows(db, "SELECT COUNT(*) FROM " + Constants.TABLE_FLASHCARDS
                 + " WHERE " + COL_CARD_MASTERED + " = 1");
         int bookmarkedCards = countRows(db, "SELECT COUNT(*) FROM " + Constants.TABLE_FLASHCARDS
@@ -330,6 +347,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         UserProgress progress = new UserProgress();
         progress.setTotalCards(totalCards);
+        progress.setViewedCards(viewedCards);
         progress.setMasteredCards(masteredCards);
         progress.setBookmarkedCards(bookmarkedCards);
 
@@ -356,6 +374,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             ContentValues cardValues = new ContentValues();
             cardValues.put(COL_CARD_MASTERED, 0);
             cardValues.put(COL_CARD_BOOKMARKED, 0);
+            cardValues.put(COL_CARD_VIEWED, 0);
             db.update(Constants.TABLE_FLASHCARDS, cardValues, null, null);
 
             ContentValues progValues = new ContentValues();

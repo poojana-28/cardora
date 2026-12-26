@@ -15,7 +15,8 @@ import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
 
 /**
- * Profile section displaying study statistics and learner preferences.
+ * Profile section displaying comprehensive learning progress statistics,
+ * progress indicators, challenge points, and learner preferences.
  */
 public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
@@ -41,6 +42,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
         getBinding().btnResetProgress.setOnClickListener(v -> {
             getRepository().resetStudyProgress();
+            getPreferenceManager().resetLearningAndChallengeProgress();
             refreshStats();
             UiUtils.showSnackbar(getBinding().getRoot(), getString(R.string.profile_reset_done));
         });
@@ -49,8 +51,23 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (isBindingAvailable() && isVisible()) {
+            refreshStats();
+        }
+    }
+
+    @Override
     public void onTabSelected() {
         refreshStats();
+    }
+
+    @Override
+    public void onTabReselected() {
+        if (isBindingAvailable()) {
+            getBinding().scrollProfile.smoothScrollTo(0, 0);
+        }
     }
 
     private void refreshStats() {
@@ -62,10 +79,40 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
                 getString(R.string.profile_daily_goal_label) + ": "
                         + getPreferenceManager().getDailyGoal() + " cards");
 
+        int totalPoints = getPreferenceManager().getTotalPoints();
+        getBinding().tvProfileChallengePoints.setText(
+                getString(R.string.profile_stat_points) + ": " + totalPoints + " pts");
+
         UserProgress progress = getRepository().getUserProgress();
-        getBinding().tvProfileMastery.setText(UiUtils.formatPercent(progress.getMasteryPercent()));
+
+        int viewedPercent = progress.getViewedPercent();
+        getBinding().tvProfileViewedRatio.setText(
+                UiUtils.formatRatio(progress.getViewedCards(), progress.getTotalCards())
+                        + " (" + UiUtils.formatPercent(viewedPercent) + ")");
+        getBinding().progressProfileViewed.setProgress(viewedPercent);
+
+        int masteryPercent = progress.getMasteryPercent();
+        getBinding().tvProfileMastery.setText(
+                UiUtils.formatRatio(progress.getMasteredCards(), progress.getTotalCards())
+                        + " (" + UiUtils.formatPercent(masteryPercent) + ")");
+        getBinding().progressProfileMastered.setProgress(masteryPercent);
+
+        int totalGuides = getRepository().getLessons().size();
+        int completedGuides = Math.min(totalGuides, getPreferenceManager().getCompletedLessonsCount());
+        int guidesPercent = totalGuides > 0 ? Math.round((completedGuides * 100f) / totalGuides) : 0;
+        getBinding().tvProfileGuidesRatio.setText(
+                UiUtils.formatRatio(completedGuides, totalGuides)
+                        + " (" + UiUtils.formatPercent(guidesPercent) + ")");
+        getBinding().progressProfileGuides.setProgress(guidesPercent);
+
         getBinding().tvProfileQuizzes.setText(String.valueOf(progress.getQuizzesCompleted()));
-        getBinding().tvProfileAccuracy.setText(UiUtils.formatPercent(progress.getQuizAccuracyPercent()));
+        getBinding().tvProfileCorrectAnswers.setText(String.valueOf(progress.getCorrectAnswers()));
+        getBinding().tvProfileIncorrectAnswers.setText(String.valueOf(progress.getIncorrectAnswers()));
+
+        int accuracyPercent = progress.getQuizAccuracyPercent();
+        getBinding().tvProfileAccuracy.setText(UiUtils.formatPercent(accuracyPercent));
+        getBinding().progressProfileAccuracy.setProgress(accuracyPercent);
+
         getBinding().tvProfileSavedCount.setText(
                 progress.getBookmarkedCards() + " saved cards • Tap to review");
     }

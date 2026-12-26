@@ -127,6 +127,14 @@ public class CulturalRepository {
         return updated;
     }
 
+    public boolean markFlashcardViewed(long flashcardId) {
+        boolean updated = databaseHelper.markFlashcardViewed(flashcardId);
+        if (updated) {
+            dataVersion++;
+        }
+        return updated;
+    }
+
     public UserProgress getUserProgress() {
         return databaseHelper.getUserProgress();
     }

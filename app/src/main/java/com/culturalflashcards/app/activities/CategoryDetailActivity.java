@@ -86,6 +86,11 @@ public class CategoryDetailActivity extends AppCompatActivity {
                                 updated ? "Marked as mastered" : "Moved back to learning");
                         bindCategoryData(true);
                     }
+
+                    @Override
+                    public void onCardViewed(Flashcard flashcard) {
+                        repository.markFlashcardViewed(flashcard.getId());
+                    }
                 });
 
         deckController.setShowPronunciation(preferenceManager.isShowPronunciationEnabled());

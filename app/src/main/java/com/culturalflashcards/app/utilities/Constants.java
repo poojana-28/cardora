@@ -7,7 +7,7 @@ public final class Constants {
 
     // Database
     public static final String DATABASE_NAME = "cultural_flashcards.db";
-    public static final int DATABASE_VERSION = 4;
+    public static final int DATABASE_VERSION = 5;
 
     public static final String TABLE_CATEGORIES = "categories";
     public static final String TABLE_FLASHCARDS = "flashcards";
