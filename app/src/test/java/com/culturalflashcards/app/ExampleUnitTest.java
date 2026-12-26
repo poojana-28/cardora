@@ -4,18 +4,22 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.culturalflashcards.app.models.Achievement;
 import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.LearnLesson;
 import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.models.QuizResult;
+import com.culturalflashcards.app.models.QuizReviewItem;
 import com.culturalflashcards.app.models.UserProgress;
+import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.CategoryIconMapper;
 import com.culturalflashcards.app.utilities.Constants;
 import com.culturalflashcards.app.utilities.DailyChallengeManager;
 import com.culturalflashcards.app.utilities.QuizEngine;
 import com.culturalflashcards.app.utilities.QuizQuestionBank;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
+import com.culturalflashcards.app.utilities.UiUtils;
 
 import org.junit.Test;
 
@@ -146,5 +150,57 @@ public class ExampleUnitTest {
         assertTrue(SampleDataProvider.getDailyFactOfTheDay() != null);
         assertEquals("Hard", new Flashcard(0, 1, "T", "p", "m", "n", "o",
                 Flashcard.DIFFICULTY_HARD, false, false).getDifficultyLabel());
+    }
+
+    @Test
+    public void achievementManager_evaluatesThresholdsAccurately() {
+        UserProgress empty = new UserProgress(50, 0, 0, 0, 1, 0, 0, 0, 0L);
+        List<Achievement> lockedBadges = AchievementManager.evaluateAndSync(empty, null);
+        assertEquals(6, lockedBadges.size());
+        for (Achievement badge : lockedBadges) {
+            assertFalse(badge.isUnlocked());
+        }
+
+        UserProgress active = new UserProgress(50, 25, 50, 3, 2, 1, 5, 5, 0L);
+        List<Achievement> evaluated = AchievementManager.evaluateAndSync(active, null);
+        assertTrue(evaluated.get(0).isUnlocked()); // First Steps (quizzes >= 1)
+        assertTrue(evaluated.get(2).isUnlocked()); // Knowledge Seeker (viewed >= 20)
+        assertTrue(evaluated.get(5).isUnlocked()); // Learning Master (mastered >= 50)
+    }
+
+    @Test
+    public void flashcardBuilderAndReview_preserveFields() {
+        Flashcard card = new Flashcard.Builder()
+                .id(99L)
+                .category(2L, "Japanese Culture")
+                .question("What is Omotenashi?")
+                .pronunciation("oh-moh-teh-nah-shee")
+                .shortAnswer("Wholehearted hospitality")
+                .detailedExplanation("Japanese tradition of selfless hospitality.")
+                .origin("Japan")
+                .illustrationKey("ic_cat_japanese")
+                .difficulty(Flashcard.DIFFICULTY_MEDIUM)
+                .bookmarked(true)
+                .mastered(false)
+                .build();
+
+        assertEquals(99L, card.getId());
+        assertEquals(2L, card.getCategoryId());
+        assertEquals("Medium", card.getDifficultyLabel());
+        assertTrue(card.isBookmarked());
+        assertFalse(card.isMastered());
+
+        QuizReviewItem review = new QuizReviewItem(1, "Q?", "A", "B", "Because B", false);
+        assertFalse(review.isCorrect());
+        assertEquals("A", review.getSelectedAnswer());
+        assertEquals("B", review.getCorrectAnswer());
+    }
+
+    @Test
+    public void uiUtils_formatsAndClampsSafely() {
+        assertEquals("3 / 10", UiUtils.formatRatio(3, 10));
+        assertEquals("0%", UiUtils.formatPercent(-15));
+        assertEquals("100%", UiUtils.formatPercent(145));
+        assertEquals("75%", UiUtils.formatPercent(75));
     }
 }
