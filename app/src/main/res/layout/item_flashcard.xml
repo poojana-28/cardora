@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_container"
+    style="@style/Widget.Cultural.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm_med">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_med_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_category_icon"
+                android:padding="6dp">
+
+                <ImageView
+                    android:id="@+id/iv_card_illustration"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    tools:src="@drawable/ic_cat_indian" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_origin_badge"
+                style="@style/Widget.Cultural.BadgePill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_small"
+                tools:text="India • Easy" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_term"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:textAppearance="@style/TextAppearance.Cultural.Headline"
+            tools:text="Namaste" />
+
+        <TextView
+            android:id="@+id/tv_pronunciation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxsmall"
+            android:textAppearance="@style/TextAppearance.Cultural.Body"
+            android:textColor="@color/md_theme_secondary"
+            android:textStyle="italic"
+            tools:text="nah-mah-stay" />
+
+        <LinearLayout
+            android:id="@+id/layout_back_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="@dimen/spacing_sm_med"
+                android:background="@color/divider_subtle" />
+
+            <TextView
+                android:id="@+id/tv_meaning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Cultural.Title"
+                android:textColor="@color/md_theme_primary"
+                tools:text="I bow to the divine in you" />
+
+            <TextView
+                android:id="@+id/tv_cultural_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xsmall"
+                android:textAppearance="@style/TextAppearance.Cultural.Body"
+                tools:text="Spoken with palms pressed together as a sign of humility and respect." />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_tap_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:text="@string/flashcard_tap_to_reveal"
+            android:textAppearance="@style/TextAppearance.Cultural.Caption" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_mastered"
+                style="@style/Widget.Cultural.Button.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xsmall"
+                android:layout_weight="1"
+                android:text="@string/flashcard_mark_mastered" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_bookmark"
+                style="@style/Widget.Cultural.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xsmall"
+                android:text="@string/flashcard_save" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
