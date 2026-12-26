@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing Scale (4dp grid) -->
+    <dimen name="spacing_xxsmall">2dp</dimen>
+    <dimen name="spacing_xsmall">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_sm_med">12dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_med_lg">20dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xlarge">32dp</dimen>
+
+    <!-- Screen Padding -->
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="radius_small">10dp</dimen>
+    <dimen name="radius_medium">14dp</dimen>
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_hero">24dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Elevation / Subtle Shadows -->
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_card">2dp</dimen>
+    <dimen name="elevation_card_raised">4dp</dimen>
+    <dimen name="elevation_bottom_nav">6dp</dimen>
+
+    <!-- Strokes & Dividers -->
+    <dimen name="stroke_hairline">1dp</dimen>
+    <dimen name="stroke_option">1.5dp</dimen>
+    <dimen name="accent_bar_width">6dp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="button_height">50dp</dimen>
+    <dimen name="button_height_compact">40dp</dimen>
+    <dimen name="toolbar_height">60dp</dimen>
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_medium">22dp</dimen>
+    <dimen name="icon_container_size">40dp</dimen>
+    <dimen name="avatar_size">64dp</dimen>
+    <dimen name="option_badge_size">34dp</dimen>
+    <dimen name="progress_thickness">8dp</dimen>
+    <dimen name="progress_track_radius">4dp</dimen>
+
+    <!-- Typography Scale -->
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_headline">22sp</dimen>
+    <dimen name="text_title_lg">19sp</dimen>
+    <dimen name="text_title_md">16sp</dimen>
+    <dimen name="text_body_lg">15sp</dimen>
+    <dimen name="text_body_md">14sp</dimen>
+    <dimen name="text_label_lg">13sp</dimen>
+    <dimen name="text_label_md">12sp</dimen>
+    <dimen name="text_label_sm">11sp</dimen>
+</resources>

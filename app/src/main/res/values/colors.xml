@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand: Deep Purple (Primary) -->
+    <color name="brand_purple_900">#2E1065</color>
+    <color name="brand_purple_800">#4C1D95</color>
+    <color name="brand_purple_700">#5B21B6</color>
+    <color name="brand_purple_600">#6D28D9</color>
+    <color name="brand_purple_100">#EDE9FE</color>
+    <color name="brand_purple_50">#F5F3FF</color>
+
+    <!-- Brand: Indigo (Secondary) -->
+    <color name="brand_indigo_800">#312E81</color>
+    <color name="brand_indigo_700">#3730A3</color>
+    <color name="brand_indigo_600">#4338CA</color>
+    <color name="brand_indigo_500">#4F46E5</color>
+    <color name="brand_indigo_100">#E0E7FF</color>
+    <color name="brand_indigo_50">#EEF2FF</color>
+
+    <!-- Material 3 Semantic Tokens (Light) -->
+    <color name="md_theme_primary">@color/brand_purple_800</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">@color/brand_purple_100</color>
+    <color name="md_theme_onPrimaryContainer">@color/brand_purple_900</color>
+
+    <color name="md_theme_secondary">@color/brand_indigo_600</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">@color/brand_indigo_100</color>
+    <color name="md_theme_onSecondaryContainer">@color/brand_indigo_800</color>
+
+    <!-- Soft Lavender Backgrounds & Crisp White Surfaces -->
+    <color name="md_theme_background">#F4F2FA</color>
+    <color name="md_theme_onBackground">#1B1730</color>
+    <color name="md_theme_surface">#F4F2FA</color>
+    <color name="md_theme_onSurface">#1B1730</color>
+    <color name="md_theme_onSurfaceVariant">#5B5673</color>
+    <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_surfaceContainerLow">#FFFFFF</color>
+    <color name="md_theme_surfaceContainer">#EFEBF9</color>
+    <color name="md_theme_surfaceContainerHigh">#E8E3F6</color>
+    <color name="md_theme_outline">#C6BFE0</color>
+    <color name="md_theme_outlineVariant">#E2DCF2</color>
+
+    <!-- Educational Feedback / Status Tokens -->
+    <color name="status_success">#059669</color>
+    <color name="status_success_container">#DCFCE7</color>
+    <color name="status_on_success_container">#065F46</color>
+
+    <color name="status_error">#DC2626</color>
+    <color name="status_error_container">#FEE2E2</color>
+    <color name="status_on_error_container">#991B1B</color>
+
+    <color name="status_warning">#D97706</color>
+    <color name="status_warning_container">#FEF3C7</color>
+
+    <!-- Hero / Overlay Tokens -->
+    <color name="hero_gradient_start">#4C1D95</color>
+    <color name="hero_gradient_end">#4338CA</color>
+    <color name="hero_on_primary">#FFFFFF</color>
+    <color name="hero_on_secondary">#E0E7FF</color>
+    <color name="hero_tile_bg">#24FFFFFF</color>
+    <color name="hero_tile_stroke">#3DFFFFFF</color>
+
+    <!-- Subtle Elevation / Misc -->
+    <color name="text_muted">#746E8C</color>
+    <color name="divider_subtle">#E7E2F4</color>
+    <color name="ic_launcher_background">#4C1D95</color>
+</resources>

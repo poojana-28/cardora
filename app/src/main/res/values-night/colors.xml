@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Semantic Tokens (Dark Mode) -->
+    <color name="md_theme_primary">#C4B5FD</color>
+    <color name="md_theme_onPrimary">#2E1065</color>
+    <color name="md_theme_primaryContainer">#4C1D95</color>
+    <color name="md_theme_onPrimaryContainer">#EDE9FE</color>
+
+    <color name="md_theme_secondary">#A5B4FC</color>
+    <color name="md_theme_onSecondary">#1E1B4B</color>
+    <color name="md_theme_secondaryContainer">#3730A3</color>
+    <color name="md_theme_onSecondaryContainer">#E0E7FF</color>
+
+    <!-- Deep Plum-Slate Dark Surfaces -->
+    <color name="md_theme_background">#120F1F</color>
+    <color name="md_theme_onBackground">#ECE8F8</color>
+    <color name="md_theme_surface">#120F1F</color>
+    <color name="md_theme_onSurface">#ECE8F8</color>
+    <color name="md_theme_onSurfaceVariant">#B3ACC9</color>
+    <color name="md_theme_surfaceContainerLowest">#0E0B18</color>
+    <color name="md_theme_surfaceContainerLow">#1B172C</color>
+    <color name="md_theme_surfaceContainer">#231E38</color>
+    <color name="md_theme_surfaceContainerHigh">#2D2747</color>
+    <color name="md_theme_outline">#4E466E</color>
+    <color name="md_theme_outlineVariant">#312B4A</color>
+
+    <!-- Educational Feedback / Status Tokens -->
+    <color name="status_success">#34D399</color>
+    <color name="status_success_container">#064E3B</color>
+    <color name="status_on_success_container">#A7F3D0</color>
+
+    <color name="status_error">#F87171</color>
+    <color name="status_error_container">#7F1D1D</color>
+    <color name="status_on_error_container">#FECACA</color>
+
+    <color name="status_warning">#FBBF24</color>
+    <color name="status_warning_container">#78350F</color>
+
+    <!-- Hero / Overlay Tokens -->
+    <color name="hero_gradient_start">#3B0764</color>
+    <color name="hero_gradient_end">#312E81</color>
+    <color name="hero_on_primary">#FFFFFF</color>
+    <color name="hero_on_secondary">#C7D2FE</color>
+    <color name="hero_tile_bg">#1FFFFFFF</color>
+    <color name="hero_tile_stroke">#33FFFFFF</color>
+
+    <color name="text_muted">#9A92B5</color>
+    <color name="divider_subtle">#2B2542</color>
+</resources>
