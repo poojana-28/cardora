@@ -1,0 +1,38 @@
+# Gradle & Build outputs
+.gradle/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & IDE
+local.properties
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+
+# Generated Android packages & binaries
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Sensitive credentials & signing keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+google-services.json
+.env
+.env.*
+*credentials*.json
+*secret*.json
