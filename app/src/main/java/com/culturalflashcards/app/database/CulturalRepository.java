@@ -171,12 +171,25 @@ public class CulturalRepository {
      * Generates a shuffled list of multiple-choice questions from stored flashcards.
      */
     public List<QuizQuestion> buildQuizQuestions(int maxQuestions) {
+        return buildQuizQuestions(0L, 0, maxQuestions);
+    }
+
+    /**
+     * Generates a shuffled list of multiple-choice questions filtered by category (0 = all)
+     * and difficulty level (0 = any). Distractors fall back to the full pool if needed.
+     */
+    public List<QuizQuestion> buildQuizQuestions(long categoryId, int difficultyFilter, int maxQuestions) {
         List<Flashcard> allCards = databaseHelper.getAllFlashcards();
         if (allCards.size() < 2) {
             return Collections.emptyList();
         }
 
-        List<Flashcard> shuffled = new ArrayList<>(allCards);
+        List<Flashcard> pool = filterFlashcards(categoryId, false, difficultyFilter, null);
+        if (pool.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<Flashcard> shuffled = new ArrayList<>(pool);
         Collections.shuffle(shuffled, new Random());
 
         int count = Math.min(maxQuestions, shuffled.size());
