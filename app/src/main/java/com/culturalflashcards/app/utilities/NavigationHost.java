@@ -6,4 +6,5 @@ package com.culturalflashcards.app.utilities;
 public interface NavigationHost {
     void navigateToSection(String navTag);
     void openFlashcardsForCategory(long categoryId);
+    void openSavedFlashcards();
 }

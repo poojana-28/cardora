@@ -92,4 +92,6 @@
     <string name="profile_stat_quizzes">Quizzes</string>
     <string name="profile_stat_accuracy">Accuracy</string>
     <string name="profile_daily_goal_label">Daily Goal</string>
+    <string name="profile_saved_title">Bookmarked Flashcards</string>
+    <string name="profile_saved_subtitle">Review your saved cultural terms anytime</string>
 </resources>

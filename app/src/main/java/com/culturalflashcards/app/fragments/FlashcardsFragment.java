@@ -129,6 +129,10 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
         loadFlashcards(false);
     }
 
+    public void applySavedFilter() {
+        applyCategoryFilter(FILTER_SAVED);
+    }
+
     private void buildFilterChips() {
         getBinding().chipGroupFilters.removeAllViews();
 

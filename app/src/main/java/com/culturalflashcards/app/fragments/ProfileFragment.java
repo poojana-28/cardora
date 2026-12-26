@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import com.culturalflashcards.app.R;
 import com.culturalflashcards.app.databinding.FragmentProfileBinding;
 import com.culturalflashcards.app.models.UserProgress;
+import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
 
 /**
@@ -31,6 +32,12 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
                 getPreferenceManager().isShowPronunciationEnabled());
         getBinding().switchPronunciation.setOnCheckedChangeListener((buttonView, isChecked) ->
                 getPreferenceManager().setShowPronunciationEnabled(isChecked));
+
+        getBinding().cardProfileSaved.setOnClickListener(v -> {
+            if (getActivity() instanceof NavigationHost) {
+                ((NavigationHost) getActivity()).openSavedFlashcards();
+            }
+        });
 
         getBinding().btnResetProgress.setOnClickListener(v -> {
             getRepository().resetStudyProgress();
@@ -59,5 +66,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
         getBinding().tvProfileMastery.setText(UiUtils.formatPercent(progress.getMasteryPercent()));
         getBinding().tvProfileQuizzes.setText(String.valueOf(progress.getQuizzesCompleted()));
         getBinding().tvProfileAccuracy.setText(UiUtils.formatPercent(progress.getQuizAccuracyPercent()));
+        getBinding().tvProfileSavedCount.setText(
+                progress.getBookmarkedCards() + " saved cards • Tap to review");
     }
 }

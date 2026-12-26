@@ -118,6 +118,19 @@ public class MainActivity extends AppCompatActivity implements NavigationHost {
         }
     }
 
+    @Override
+    public void openSavedFlashcards() {
+        if (getSupportFragmentManager().isStateSaved()) {
+            return;
+        }
+        navigateToSection(Constants.NAV_FLASHCARDS);
+        getSupportFragmentManager().executePendingTransactions();
+        Fragment fragment = getSupportFragmentManager().findFragmentByTag(Constants.NAV_FLASHCARDS);
+        if (fragment instanceof FlashcardsFragment) {
+            ((FlashcardsFragment) fragment).applySavedFilter();
+        }
+    }
+
     private void syncBottomNavSelection(String navTag) {
         int targetItemId = navigationManager.getMenuIdForTag(navTag);
         if (binding.bottomNavigation.getSelectedItemId() != targetItemId) {
