@@ -82,6 +82,14 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (isBindingAvailable() && isVisible()) {
+            onTabSelected();
+        }
+    }
+
+    @Override
     public void onTabSelected() {
         if (isBindingAvailable() && getBinding().layoutQuizSetup.getVisibility() == View.VISIBLE) {
             updateAvailableCardsBadge();

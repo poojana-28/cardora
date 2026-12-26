@@ -103,6 +103,14 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (isBindingAvailable() && isVisible()) {
+            onTabSelected();
+        }
+    }
+
+    @Override
     public void onTabSelected() {
         if (!isBindingAvailable()) {
             return;

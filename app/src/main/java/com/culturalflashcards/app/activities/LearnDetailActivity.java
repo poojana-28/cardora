@@ -76,6 +76,19 @@ public class LearnDetailActivity extends AppCompatActivity {
         bindLesson(currentLesson);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (currentLesson != null) {
+            if (relatedCardsAdapter != null) {
+                relatedCardsAdapter.setShowPronunciation(
+                        preferenceManager.isShowPronunciationEnabled());
+                refreshRelatedFlashcards(currentLesson);
+            }
+            updateCompletionUi();
+        }
+    }
+
     private LearnLesson findLesson(long lessonId) {
         for (LearnLesson item : repository.getLessons()) {
             if (item.getId() == lessonId) {
