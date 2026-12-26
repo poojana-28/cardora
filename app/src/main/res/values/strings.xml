@@ -157,4 +157,17 @@
     <string name="profile_saved_title">Bookmarked Flashcards</string>
     <string name="profile_saved_subtitle">Review your saved cultural terms anytime</string>
     <string name="profile_achievements_title">Achievements &amp; Badges</string>
+    <string name="profile_history_title">Learning History</string>
+    <string name="profile_completed_quizzes_title">Completed Quizzes</string>
+    <string name="profile_completed_quizzes_empty">No quizzes completed yet. Take a quiz to see your scores here.</string>
+    <string name="profile_app_info_title">Application Information</string>
+    <string name="profile_app_info_version">Version 1.0.0 • Native Android (Java &amp; XML)</string>
+    <string name="profile_app_info_desc">Offline-first cultural learning companion with SQLite persistence.</string>
+    <string name="profile_edit_name">Edit Profile</string>
+    <string name="profile_edit_name_hint">Learner name</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_reset_confirm_title">Reset Learning Progress?</string>
+    <string name="profile_reset_confirm_message">This will clear mastered cards, viewed counts, quiz history, challenge points, and unlocked achievements. Bookmarked cards will also be cleared.</string>
+    <string name="profile_reset_confirm_action">Reset</string>
 </resources>

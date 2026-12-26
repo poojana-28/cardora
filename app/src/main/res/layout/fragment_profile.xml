@@ -79,6 +79,17 @@
                         android:textSize="@dimen/text_label_md"
                         tools:text="Challenge Points: 60 pts" />
                 </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_edit_profile"
+                    style="@style/Widget.Cultural.Button.HeroOutlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="38dp"
+                    android:paddingStart="@dimen/spacing_sm_med"
+                    android:paddingEnd="@dimen/spacing_sm_med"
+                    android:text="@string/profile_edit_name"
+                    android:textSize="@dimen/text_label_md" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -411,6 +422,104 @@
             tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             tools:listitem="@layout/item_achievement"
             tools:spanCount="2" />
+
+        <!-- Learning History Summary Card -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginBottom="@dimen/spacing_sm_med"
+            android:text="@string/profile_history_title"
+            android:textAppearance="@style/TextAppearance.Cultural.SectionHeader" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Cultural.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_medium">
+
+                <TextView
+                    android:id="@+id/tv_profile_learning_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cultural.Body"
+                    tools:text="Streak: 1 day • Categories explored: 3 / 10 • Daily challenges completed: 1" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Completed Quizzes Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginBottom="@dimen/spacing_sm_med"
+            android:text="@string/profile_completed_quizzes_title"
+            android:textAppearance="@style/TextAppearance.Cultural.SectionHeader" />
+
+        <TextView
+            android:id="@+id/tv_profile_quizzes_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/spacing_small"
+            android:text="@string/profile_completed_quizzes_empty"
+            android:textAppearance="@style/TextAppearance.Cultural.Caption"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_profile_quiz_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="2"
+            tools:listitem="@layout/item_quiz_history" />
+
+        <!-- Application Information Card -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginBottom="@dimen/spacing_sm_med"
+            android:text="@string/profile_app_info_title"
+            android:textAppearance="@style/TextAppearance.Cultural.SectionHeader" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Cultural.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_medium">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/TextAppearance.Cultural.Title" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxsmall"
+                    android:text="@string/profile_app_info_version"
+                    android:textAppearance="@style/TextAppearance.Cultural.Caption"
+                    android:textColor="@color/md_theme_primary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xsmall"
+                    android:text="@string/profile_app_info_desc"
+                    android:textAppearance="@style/TextAppearance.Cultural.Body" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="wrap_content"

@@ -1,32 +1,42 @@
 package com.culturalflashcards.app.fragments;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.culturalflashcards.app.R;
 import com.culturalflashcards.app.adapters.AchievementAdapter;
+import com.culturalflashcards.app.adapters.QuizHistoryAdapter;
 import com.culturalflashcards.app.databinding.FragmentProfileBinding;
 import com.culturalflashcards.app.models.Achievement;
+import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
 
 /**
- * Profile section displaying comprehensive learning progress statistics,
- * progress indicators, challenge points, and learner preferences.
+ * Profile section displaying learner info, learning statistics, challenge points,
+ * achievement badges, bookmarked flashcards, learning history, completed quizzes,
+ * application info, and progress reset with confirmation.
  */
 public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
+    private static final int QUIZ_HISTORY_LIMIT = 5;
+
     private AchievementAdapter achievementAdapter;
+    private QuizHistoryAdapter quizHistoryAdapter;
 
     @NonNull
     @Override
@@ -41,6 +51,12 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
         getBinding().rvAchievements.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         getBinding().rvAchievements.setAdapter(achievementAdapter);
 
+        quizHistoryAdapter = new QuizHistoryAdapter();
+        getBinding().rvProfileQuizHistory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        getBinding().rvProfileQuizHistory.setAdapter(quizHistoryAdapter);
+
+        getBinding().btnEditProfile.setOnClickListener(v -> showEditProfileDialog());
+
         getBinding().switchPronunciation.setChecked(
                 getPreferenceManager().isShowPronunciationEnabled());
         getBinding().switchPronunciation.setOnCheckedChangeListener((buttonView, isChecked) ->
@@ -52,12 +68,7 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
             }
         });
 
-        getBinding().btnResetProgress.setOnClickListener(v -> {
-            getRepository().resetStudyProgress();
-            getPreferenceManager().resetLearningAndChallengeProgress();
-            refreshStats();
-            UiUtils.showSnackbar(getBinding().getRoot(), getString(R.string.profile_reset_done));
-        });
+        getBinding().btnResetProgress.setOnClickListener(v -> showResetConfirmationDialog());
 
         refreshStats();
     }
@@ -80,6 +91,42 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
         if (isBindingAvailable()) {
             getBinding().scrollProfile.smoothScrollTo(0, 0);
         }
+    }
+
+    private void showEditProfileDialog() {
+        EditText input = new EditText(requireContext());
+        input.setHint(R.string.profile_edit_name_hint);
+        input.setText(getPreferenceManager().getLearnerName());
+        int pad = getResources().getDimensionPixelSize(R.dimen.spacing_medium);
+        input.setPadding(pad, pad, pad, pad);
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.profile_edit_name)
+                .setView(input)
+                .setNegativeButton(R.string.profile_cancel, null)
+                .setPositiveButton(R.string.profile_save, (dialog, which) -> {
+                    String updated = input.getText() == null
+                            ? "" : input.getText().toString().trim();
+                    if (!TextUtils.isEmpty(updated)) {
+                        getPreferenceManager().setLearnerName(updated);
+                        refreshStats();
+                    }
+                })
+                .show();
+    }
+
+    private void showResetConfirmationDialog() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.profile_reset_confirm_title)
+                .setMessage(R.string.profile_reset_confirm_message)
+                .setNegativeButton(R.string.profile_cancel, null)
+                .setPositiveButton(R.string.profile_reset_confirm_action, (dialog, which) -> {
+                    getRepository().resetStudyProgress();
+                    getPreferenceManager().resetLearningAndChallengeProgress();
+                    refreshStats();
+                    UiUtils.showSnackbar(getBinding().getRoot(), getString(R.string.profile_reset_done));
+                })
+                .show();
     }
 
     private void refreshStats() {
@@ -127,6 +174,16 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
         getBinding().tvProfileSavedCount.setText(
                 progress.getBookmarkedCards() + " saved cards • Tap to review");
+
+        getBinding().tvProfileLearningHistory.setText(
+                "Streak: " + progress.getStreakDays() + " day(s)"
+                        + " • Categories explored: " + getPreferenceManager().getExploredCategoriesCount() + " / 10"
+                        + " • Daily challenges: " + getPreferenceManager().getChallengesCompletedCount());
+
+        List<QuizResult> recentQuizzes = getRepository().getRecentQuizResults(QUIZ_HISTORY_LIMIT);
+        quizHistoryAdapter.submitList(recentQuizzes);
+        getBinding().tvProfileQuizzesEmpty.setVisibility(
+                recentQuizzes.isEmpty() ? View.VISIBLE : View.GONE);
 
         List<Achievement> achievements = AchievementManager.evaluateAndSync(
                 progress, getPreferenceManager());
