@@ -36,6 +36,7 @@ public final class Constants {
 
     // Bundle arguments
     public static final String ARG_CATEGORY_ID = "arg_category_id";
+    public static final String ARG_LESSON_ID = "arg_lesson_id";
 
     // Defaults
     public static final String DEFAULT_LEARNER_NAME = "Cultural Explorer";

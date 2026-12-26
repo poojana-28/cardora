@@ -8,12 +8,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.culturalflashcards.app.databinding.ItemLearnLessonBinding;
 import com.culturalflashcards.app.models.LearnLesson;
+import com.culturalflashcards.app.utilities.CategoryIconMapper;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reusable RecyclerView adapter for displaying guided cultural lessons in LearnFragment.
+ * Reusable RecyclerView adapter for displaying categorized cultural learning cards.
  */
 public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.LessonViewHolder> {
 
@@ -64,10 +65,15 @@ public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.
         }
 
         void bind(LearnLesson lesson, OnLessonClickListener listener) {
+            binding.ivLessonIcon.setImageResource(
+                    CategoryIconMapper.resolveIcon(lesson.getIconKey()));
+            binding.tvLessonCategoryBadge.setText(lesson.getTopicCategory());
             binding.tvLessonTitle.setText(lesson.getTitle());
             binding.tvLessonMeta.setText(
-                    lesson.getRegion() + " • " + lesson.getLevel() + " • " + lesson.getEstimatedMinutes() + " min");
+                    lesson.getRegion() + " • " + lesson.getLevel()
+                            + " • " + lesson.getEstimatedMinutes() + " min");
             binding.tvLessonSummary.setText(lesson.getSummary());
+
             binding.btnStartLesson.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onLessonClick(lesson);

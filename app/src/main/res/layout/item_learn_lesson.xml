@@ -19,14 +19,19 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageView
-                android:layout_width="@dimen/icon_container_size"
-                android:layout_height="@dimen/icon_container_size"
-                android:background="@drawable/bg_icon_circle"
-                android:contentDescription="@null"
-                android:padding="@dimen/spacing_small"
-                android:src="@drawable/ic_nav_learn_filled"
-                app:tint="@color/md_theme_primary" />
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_category_icon"
+                android:padding="9dp">
+
+                <ImageView
+                    android:id="@+id/iv_lesson_icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    tools:src="@drawable/ic_cat_art" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -36,11 +41,19 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tv_lesson_category_badge"
+                    style="@style/Widget.Cultural.BadgePill.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="History and Heritage" />
+
+                <TextView
                     android:id="@+id/tv_lesson_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xsmall"
                     android:textAppearance="@style/TextAppearance.Cultural.Title"
-                    tools:text="First Impressions Around the World" />
+                    tools:text="Living Monuments &amp; Oral Memory" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -74,7 +87,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm_med"
             android:textAppearance="@style/TextAppearance.Cultural.Body"
-            tools:text="Explore bows, pressed palms, and verbal greetings." />
+            tools:text="Explore how ancient monuments and storytellers preserve history." />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_start_lesson"

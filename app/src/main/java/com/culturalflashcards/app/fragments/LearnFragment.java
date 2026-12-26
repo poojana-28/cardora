@@ -7,16 +7,31 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.culturalflashcards.app.R;
+import com.culturalflashcards.app.activities.LearnDetailActivity;
 import com.culturalflashcards.app.adapters.LearnLessonAdapter;
 import com.culturalflashcards.app.databinding.FragmentLearnBinding;
-import com.culturalflashcards.app.utilities.NavigationHost;
+import com.culturalflashcards.app.models.LearnLesson;
+import com.google.android.material.chip.Chip;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
- * Learn section presenting structured cultural guides linked to flashcard decks.
+ * Learn section organizing educational cultural guides across History & Heritage,
+ * Festivals, Traditional Food, Clothing & Fashion, Art & Architecture, Music & Dance,
+ * and Customs & Traditions.
  */
 public class LearnFragment extends BaseFragment<FragmentLearnBinding> {
+
+    private LearnLessonAdapter adapter;
+    private List<LearnLesson> allLessons;
+    private String selectedTopicCategory = "";
 
     @NonNull
     @Override
@@ -27,15 +42,15 @@ public class LearnFragment extends BaseFragment<FragmentLearnBinding> {
 
     @Override
     protected void setupViews(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        LearnLessonAdapter adapter = new LearnLessonAdapter(lesson -> {
-            if (getActivity() instanceof NavigationHost) {
-                ((NavigationHost) getActivity()).openFlashcardsForCategory(lesson.getCategoryId());
-            }
-        });
+        adapter = new LearnLessonAdapter(lesson ->
+                startActivity(LearnDetailActivity.createIntent(requireContext(), lesson.getId())));
 
         getBinding().rvLessons.setLayoutManager(new LinearLayoutManager(requireContext()));
         getBinding().rvLessons.setAdapter(adapter);
-        adapter.submitList(getRepository().getLessons());
+
+        allLessons = getRepository().getLessons();
+        buildCategoryChips();
+        filterLessons();
     }
 
     @Override
@@ -43,5 +58,51 @@ public class LearnFragment extends BaseFragment<FragmentLearnBinding> {
         if (isBindingAvailable()) {
             getBinding().rvLessons.smoothScrollToPosition(0);
         }
+    }
+
+    private void buildCategoryChips() {
+        getBinding().chipGroupLearnCategories.removeAllViews();
+        addFilterChip("", getString(R.string.flashcard_filter_all));
+
+        Set<String> categories = new LinkedHashSet<>();
+        for (LearnLesson lesson : allLessons) {
+            if (lesson.getTopicCategory() != null && !lesson.getTopicCategory().isEmpty()) {
+                categories.add(lesson.getTopicCategory());
+            }
+        }
+        for (String topic : categories) {
+            addFilterChip(topic, topic);
+        }
+    }
+
+    private void addFilterChip(String topicKey, String label) {
+        Chip chip = new Chip(requireContext());
+        chip.setText(label);
+        chip.setCheckable(true);
+        chip.setChecked(topicKey.equals(selectedTopicCategory));
+        chip.setCheckedIconVisible(false);
+        chip.setChipBackgroundColorResource(R.color.chip_bg_selector);
+        chip.setTextColor(ContextCompat.getColorStateList(requireContext(), R.color.chip_text_selector));
+        chip.setChipStrokeColorResource(R.color.chip_stroke_selector);
+        chip.setChipStrokeWidthResource(R.dimen.stroke_hairline);
+        chip.setOnClickListener(v -> {
+            selectedTopicCategory = topicKey;
+            filterLessons();
+        });
+        getBinding().chipGroupLearnCategories.addView(chip);
+    }
+
+    private void filterLessons() {
+        if (selectedTopicCategory.isEmpty()) {
+            adapter.submitList(allLessons);
+            return;
+        }
+        List<LearnLesson> filtered = new ArrayList<>();
+        for (LearnLesson lesson : allLessons) {
+            if (selectedTopicCategory.equals(lesson.getTopicCategory())) {
+                filtered.add(lesson);
+            }
+        }
+        adapter.submitList(filtered);
     }
 }

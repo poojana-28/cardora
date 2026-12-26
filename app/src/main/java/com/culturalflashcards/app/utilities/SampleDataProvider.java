@@ -6,6 +6,7 @@ import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.LearnLesson;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
 
@@ -59,16 +60,98 @@ public final class SampleDataProvider {
 
     public static List<LearnLesson> getStarterLessons() {
         List<LearnLesson> lessons = new ArrayList<>();
-        lessons.add(new LearnLesson(1, 1, "Hospitality & Greetings in India", "South Asia",
-                "Understand Namaste, Atithi Devo Bhava, and warm everyday welcomes.", 4, "Beginner"));
-        lessons.add(new LearnLesson(2, 2, "Harmony & Etiquette in Japan", "East Asia",
-                "Explore bowing, Wabi-sabi, and mindful daily interactions.", 5, "Beginner"));
-        lessons.add(new LearnLesson(3, 7, "Seasons of Light & Remembrance", "World Heritage",
-                "Compare Diwali, Hanami, and Día de Muertos traditions.", 6, "Intermediate"));
-        lessons.add(new LearnLesson(4, 9, "Stories Woven in Cloth", "Textiles",
-                "Discover the symbolism behind Sari weaves, Kimono, and Kente Cloth.", 5, "Intermediate"));
-        lessons.add(new LearnLesson(5, 10, "Living Art & Craftsmanship", "Creative Legacy",
-                "Learn how Kintsugi and Madhubani preserve cultural memory.", 5, "Intermediate"));
+
+        lessons.add(new LearnLesson(
+                1, 10, "History and Heritage", "art",
+                "Living Monuments & Oral Memory", "Global",
+                "How ancient architecture, stepwells, and oral storytellers preserve community history.",
+                "Every culture preserves its past in distinct ways—from carved stone monuments to living oral traditions passed down through generations.",
+                Arrays.asList(
+                        "In West Africa, Mande Griots preserve centuries of genealogy, poetry, and history through music and spoken word.",
+                        "In Gujarat, India, 11th-century stepwells like Rani ki Vav served as both water sanctuaries and sculpted community spaces.",
+                        "In the Andes, Inca record-keepers used knotted cords called Quipu to track censuses, harvests, and history."
+                ),
+                "Heritage lives in both physical landmarks and the voices of people who carry stories forward.",
+                4, "Beginner"));
+
+        lessons.add(new LearnLesson(
+                2, 7, "Festivals and Celebrations", "festivals",
+                "Seasons of Light, Renewal & Remembrance", "World Heritage",
+                "Compare how communities celebrate light, springtime blossoms, water blessings, and ancestors.",
+                "Festivals bring families and neighbors together to mark seasonal shifts, honor loved ones, and share hope for the year ahead.",
+                Arrays.asList(
+                        "Diwali in India and the diaspora lights homes with clay diyas to symbolize wisdom and light over darkness.",
+                        "Día de Muertos in Mexico welcomes the memory of departed loved ones with marigold petals and family altars.",
+                        "Songkran in Thailand celebrates New Year in mid-April with respectful water blessings for elders."
+                ),
+                "Across continents, shared light, flowers, and water symbolize renewal and gratitude.",
+                5, "Beginner"));
+
+        lessons.add(new LearnLesson(
+                3, 8, "Traditional Food", "food",
+                "Shared Tables & Culinary Gratitude", "Global Tables",
+                "Explore communal platters, tea rituals, and phrases of thanks before meals.",
+                "Food traditions reflect local climate, agriculture, and beliefs about generosity and community.",
+                Arrays.asList(
+                        "In Japan, saying 'Itadakimasu' before eating honors the cooks, farmers, and nature behind the meal.",
+                        "In Ethiopia and Eritrea, spongy teff Injera serves as both plate and utensil for sharing stews together.",
+                        "In India, a regional Thali balances sweet, sour, salty, and spiced dishes on a single platter."
+                ),
+                "Sharing a meal is one of the most universal ways cultures express welcome and belonging.",
+                4, "Beginner"));
+
+        lessons.add(new LearnLesson(
+                4, 9, "Clothing and Fashion", "clothing",
+                "Stories Woven in Traditional Attire", "Textiles",
+                "Discover how Saris, Kimonos, Kente Cloth, and Hanbok express identity and artistry.",
+                "Traditional garments carry centuries of weaving knowledge, seasonal symbolism, and community pride.",
+                Arrays.asList(
+                        "Ghanaian Kente cloth encodes specific proverbs and historical meanings in its colors and geometric patterns.",
+                        "A Japanese Kimono is tailored with seasonal motifs and fastened with a woven sash called an obi.",
+                        "Korean Hanbok pairs a curved jacket (jeogori) with a flowing skirt or trousers in natural-dyed hues."
+                ),
+                "Traditional clothing is wearable heritage—each weave and pattern tells a story.",
+                5, "Intermediate"));
+
+        lessons.add(new LearnLesson(
+                5, 10, "Art and Architecture", "european",
+                "Craftsmanship, Tiles & Mindful Beauty", "Creative Legacy",
+                "Learn about Kintsugi, Portuguese Azulejos, Moroccan Zellige, and Madhubani painting.",
+                "Art and architecture turn everyday materials—clay, stone, wood, and natural dyes—into lasting cultural expressions.",
+                Arrays.asList(
+                        "Japanese Kintsugi repairs broken pottery with gold lacquer, honoring its history rather than hiding cracks.",
+                        "Moroccan Zellige fits hand-chiseled glazed terracotta pieces into intricate geometric courtyard patterns.",
+                        "Madhubani folk art from Bihar, India uses natural pigments and fine geometric borders."
+                ),
+                "Great craftsmanship turns patience, local materials, and care into timeless beauty.",
+                5, "Intermediate"));
+
+        lessons.add(new LearnLesson(
+                6, 4, "Music and Dance", "african",
+                "Rhythms, Storytelling & Movement", "Global",
+                "Explore the West African Djembe, Portuguese Fado, and New Orleans Jazz.",
+                "Music and dance capture emotion, history, and celebration in ways words alone cannot.",
+                Arrays.asList(
+                        "The goblet-shaped Djembe drum from West Africa drives community dances and ceremonial storytelling.",
+                        "Portuguese Fado pairs expressive vocals with the 12-string guitar to convey 'saudade' (deep longing).",
+                        "Jazz emerged in early 20th-century New Orleans, uniting blues, ragtime, and improvisation."
+                ),
+                "Every musical tradition carries the heartbeat and lived experience of its community.",
+                4, "Beginner"));
+
+        lessons.add(new LearnLesson(
+                7, 1, "Customs and Traditions", "indian",
+                "Everyday Etiquette & Guiding Values", "Cross-Cultural",
+                "Understand Namaste, Ubuntu, Hygge, Fika, and respectful daily greetings.",
+                "Small daily habits—how we greet, host, pause, and listen—reveal what a culture values most.",
+                Arrays.asList(
+                        "Southern African Ubuntu ('I am because we are') centers compassion and shared responsibility.",
+                        "Swedish Fika and Danish Hygge remind people to slow down and connect warmly with others.",
+                        "Indian 'Atithi Devo Bhava' and Greek 'Philoxenia' elevate hospitality toward guests to a core virtue."
+                ),
+                "Understanding everyday customs helps us greet every culture with curiosity and respect.",
+                5, "Beginner"));
+
         return lessons;
     }
 

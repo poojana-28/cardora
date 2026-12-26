@@ -123,8 +123,12 @@
     <string name="daily_challenge_finish">Claim Points</string>
 
     <!-- Learn -->
-    <string name="learn_header">Guided cultural lessons</string>
-    <string name="learn_start_lesson">Open Deck</string>
+    <string name="learn_header">Explore bite-sized cultural guides by topic</string>
+    <string name="learn_start_lesson">Read Guide</string>
+    <string name="learn_detail_overview">Overview</string>
+    <string name="learn_detail_highlights">Key Cultural Highlights</string>
+    <string name="learn_detail_takeaway">Cultural Takeaway</string>
+    <string name="learn_detail_practice_cards">Practice Related Flashcards</string>
 
     <!-- Profile -->
     <string name="profile_stats_title">Study Statistics</string>

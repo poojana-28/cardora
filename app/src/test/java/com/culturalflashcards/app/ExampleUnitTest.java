@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
+import com.culturalflashcards.app.models.LearnLesson;
 import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
@@ -128,7 +129,14 @@ public class ExampleUnitTest {
             assertFalse(card.getDetailedExplanation().isEmpty());
             assertFalse(card.getIllustrationKey().isEmpty());
         }
-        assertFalse(SampleDataProvider.getStarterLessons().isEmpty());
+        List<LearnLesson> lessons = SampleDataProvider.getStarterLessons();
+        assertEquals(7, lessons.size());
+        for (LearnLesson lesson : lessons) {
+            assertFalse(lesson.getTopicCategory().isEmpty());
+            assertFalse(lesson.getOverview().isEmpty());
+            assertFalse(lesson.getKeyPoints().isEmpty());
+            assertFalse(lesson.getTakeaway().isEmpty());
+        }
         assertFalse(SampleDataProvider.getDailyFacts().isEmpty());
         assertTrue(SampleDataProvider.getDailyFactOfTheDay() != null);
         assertEquals("Hard", new Flashcard(0, 1, "T", "p", "m", "n", "o",
