@@ -105,6 +105,23 @@
     <string name="quiz_perf_keep_going">Keep exploring! Try reviewing the deck and retry the quiz.</string>
     <string name="quiz_empty">Add at least 2 flashcards to start a quiz.</string>
 
+    <!-- Daily Cultural Challenge -->
+    <string name="daily_challenge_title">Daily Cultural Challenge</string>
+    <string name="daily_challenge_badge">DAILY CHALLENGE</string>
+    <string name="daily_challenge_home_subtitle">Answer today\'s Easy, Medium &amp; Hard questions to earn points</string>
+    <string name="daily_challenge_status_available">Available Today</string>
+    <string name="daily_challenge_status_done">Completed Today</string>
+    <string name="daily_challenge_start">Start Today\'s Challenge</string>
+    <string name="daily_challenge_already_claimed">You already completed today\'s challenge and claimed your reward. Come back tomorrow for new questions!</string>
+    <string name="daily_challenge_featured_tag">DAILY FEATURED</string>
+    <string name="daily_challenge_result_title">Challenge Complete!</string>
+    <string name="daily_challenge_points_earned">Points Earned</string>
+    <string name="daily_challenge_total_points">Total Points</string>
+    <string name="daily_challenge_achievement_champion">Cultural Champion! Perfect daily sweep across all difficulty tiers.</string>
+    <string name="daily_challenge_achievement_explorer">Daily Explorer! Solid cultural instincts across today\'s challenge.</string>
+    <string name="daily_challenge_achievement_learner">Keep Growing! Every cultural insight brings you closer to mastery.</string>
+    <string name="daily_challenge_finish">Claim Points</string>
+
     <!-- Learn -->
     <string name="learn_header">Guided cultural lessons</string>
     <string name="learn_start_lesson">Open Deck</string>

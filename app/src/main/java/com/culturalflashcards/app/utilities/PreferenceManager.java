@@ -46,4 +46,39 @@ public class PreferenceManager {
     public void setShowPronunciationEnabled(boolean enabled) {
         preferences.edit().putBoolean(Constants.KEY_SHOW_PRONUNCIATION, enabled).apply();
     }
+
+    public int getTotalPoints() {
+        return preferences.getInt(Constants.KEY_TOTAL_POINTS, 0);
+    }
+
+    public String getLastChallengeDate() {
+        return preferences.getString(Constants.KEY_LAST_CHALLENGE_DATE, "");
+    }
+
+    public int getLastChallengePoints() {
+        return preferences.getInt(Constants.KEY_LAST_CHALLENGE_POINTS, 0);
+    }
+
+    public int getChallengesCompletedCount() {
+        return preferences.getInt(Constants.KEY_CHALLENGES_COMPLETED, 0);
+    }
+
+    /**
+     * Atomically records daily challenge completion if not already claimed for dateKey.
+     * Returns true if reward was newly recorded, false if already claimed for dateKey.
+     */
+    public boolean recordDailyChallengeCompletion(String dateKey, int earnedPoints) {
+        if (dateKey == null || dateKey.equals(getLastChallengeDate())) {
+            return false;
+        }
+        int updatedTotal = getTotalPoints() + Math.max(0, earnedPoints);
+        int updatedCount = getChallengesCompletedCount() + 1;
+        preferences.edit()
+                .putString(Constants.KEY_LAST_CHALLENGE_DATE, dateKey)
+                .putInt(Constants.KEY_LAST_CHALLENGE_POINTS, Math.max(0, earnedPoints))
+                .putInt(Constants.KEY_TOTAL_POINTS, updatedTotal)
+                .putInt(Constants.KEY_CHALLENGES_COMPLETED, updatedCount)
+                .apply();
+        return true;
+    }
 }

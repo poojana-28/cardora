@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.culturalflashcards.app.R;
 import com.culturalflashcards.app.activities.CategoryDetailActivity;
+import com.culturalflashcards.app.activities.DailyChallengeActivity;
 import com.culturalflashcards.app.adapters.CategoryAdapter;
 import com.culturalflashcards.app.adapters.FeaturedFlashcardAdapter;
 import com.culturalflashcards.app.databinding.FragmentHomeBinding;
@@ -20,6 +21,7 @@ import com.culturalflashcards.app.models.DailyFact;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.Constants;
+import com.culturalflashcards.app.utilities.DailyChallengeManager;
 import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
 
@@ -65,6 +67,8 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> {
         getBinding().btnOpenFlashcards.setOnClickListener(v -> navigateTo(Constants.NAV_FLASHCARDS));
         getBinding().btnOpenQuiz.setOnClickListener(v -> navigateTo(Constants.NAV_QUIZ));
         getBinding().cardQuizShortcut.setOnClickListener(v -> navigateTo(Constants.NAV_QUIZ));
+        getBinding().cardDailyChallenge.setOnClickListener(v ->
+                startActivity(new android.content.Intent(requireContext(), DailyChallengeActivity.class)));
         getBinding().btnSeeAllFeatured.setOnClickListener(v -> navigateTo(Constants.NAV_FLASHCARDS));
 
         View.OnClickListener continueListener = v -> {
@@ -132,6 +136,14 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> {
         getBinding().tvFactRegion.setText(dailyFact.getRegion());
         getBinding().tvFactTitle.setText(dailyFact.getTitle());
         getBinding().tvFactBody.setText(dailyFact.getFact());
+
+        // Daily challenge status
+        boolean challengeDone = DailyChallengeManager.getTodayDateKey()
+                .equals(getPreferenceManager().getLastChallengeDate());
+        String statusLabel = getString(challengeDone
+                ? R.string.daily_challenge_status_done : R.string.daily_challenge_status_available);
+        getBinding().tvHomeChallengeStatus.setText(
+                statusLabel.toUpperCase() + " • " + getPreferenceManager().getTotalPoints() + " PTS");
 
         // Continue learning card
         Flashcard nextCard = getRepository().getNextUnmasteredFlashcard();

@@ -11,6 +11,7 @@ import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.CategoryIconMapper;
 import com.culturalflashcards.app.utilities.Constants;
+import com.culturalflashcards.app.utilities.DailyChallengeManager;
 import com.culturalflashcards.app.utilities.QuizEngine;
 import com.culturalflashcards.app.utilities.QuizQuestionBank;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
@@ -95,6 +96,19 @@ public class ExampleUnitTest {
             assertEquals(Flashcard.DIFFICULTY_MEDIUM, q.getDifficulty());
             assertEquals(q.getOptions().get(q.getCorrectOptionIndex()), q.getCorrectAnswer());
         }
+    }
+
+    @Test
+    public void dailyChallengeManager_buildsTieredQuestionsAndPoints() {
+        DailyChallengeManager manager = new DailyChallengeManager(QuizQuestionBank.getAllQuestions());
+        List<QuizQuestion> daily = manager.buildDailyChallengeQuestions(120, new Random(7));
+        assertEquals(3, daily.size());
+        assertEquals(Flashcard.DIFFICULTY_EASY, daily.get(0).getDifficulty());
+        assertEquals(Flashcard.DIFFICULTY_MEDIUM, daily.get(1).getDifficulty());
+        assertEquals(Flashcard.DIFFICULTY_HARD, daily.get(2).getDifficulty());
+        assertEquals(10, DailyChallengeManager.pointsForDifficulty(Flashcard.DIFFICULTY_EASY));
+        assertEquals(20, DailyChallengeManager.pointsForDifficulty(Flashcard.DIFFICULTY_MEDIUM));
+        assertEquals(30, DailyChallengeManager.pointsForDifficulty(Flashcard.DIFFICULTY_HARD));
     }
 
     @Test

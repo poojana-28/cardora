@@ -21,6 +21,12 @@ public final class Constants {
     public static final String KEY_DARK_MODE = "dark_mode";
     public static final String KEY_SHOW_PRONUNCIATION = "show_pronunciation";
 
+    // Daily Challenge
+    public static final String KEY_TOTAL_POINTS = "total_points";
+    public static final String KEY_LAST_CHALLENGE_DATE = "last_challenge_date";
+    public static final String KEY_LAST_CHALLENGE_POINTS = "last_challenge_points";
+    public static final String KEY_CHALLENGES_COMPLETED = "challenges_completed";
+
     // Navigation tags
     public static final String NAV_HOME = "nav_home";
     public static final String NAV_FLASHCARDS = "nav_flashcards";
