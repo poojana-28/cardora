@@ -87,8 +87,8 @@
     <string name="quiz_next">Next Question</string>
     <string name="quiz_finish">Finish Quiz</string>
     <string name="quiz_restart">Play Again</string>
-    <string name="quiz_correct_prefix">Correct! </string>
-    <string name="quiz_incorrect_prefix">Not quite. </string>
+    <string name="quiz_correct_prefix">Correct!</string>
+    <string name="quiz_incorrect_prefix">Incorrect — Correct answer: </string>
     <string name="quiz_complete_title">Quiz Complete!</string>
     <string name="quiz_empty">Add at least 2 flashcards to start a quiz.</string>
 

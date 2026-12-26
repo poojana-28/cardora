@@ -34,6 +34,7 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
     private final List<QuizQuestion> questions = new ArrayList<>();
     private int currentIndex;
     private int score;
+    private boolean answeredCurrentQuestion;
     private long selectedCategoryId;
     private int selectedDifficulty;
     private int selectedQuestionCount = DEFAULT_QUESTION_COUNT;
@@ -175,11 +176,13 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
     }
 
     private void renderCurrentQuestion() {
+        answeredCurrentQuestion = false;
         QuizQuestion question = questions.get(currentIndex);
         int total = questions.size();
         int displayNumber = currentIndex + 1;
 
         getBinding().tvQuestionCounter.setText("Question " + displayNumber + " of " + total);
+        getBinding().tvQuizLiveScore.setText("Score: " + score + " / " + total);
         getBinding().progressQuiz.setMax(total);
         getBinding().progressQuiz.setProgress(displayNumber);
 
@@ -192,16 +195,40 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
     }
 
     private void handleAnswerSelected(int selectedIndex) {
+        if (answeredCurrentQuestion || currentIndex < 0 || currentIndex >= questions.size()) {
+            return;
+        }
+        answeredCurrentQuestion = true;
+
         QuizQuestion question = questions.get(currentIndex);
         boolean correct = question.isCorrect(selectedIndex);
         if (correct) {
             score++;
         }
 
+        getBinding().tvQuizLiveScore.setText("Score: " + score + " / " + questions.size());
         optionAdapter.revealAnswer(selectedIndex, question.getCorrectOptionIndex());
 
-        String prefix = getString(correct ? R.string.quiz_correct_prefix : R.string.quiz_incorrect_prefix);
-        getBinding().tvQuizFeedback.setText(prefix + question.getExplanation());
+        if (correct) {
+            getBinding().tvQuizFeedbackStatus.setText(R.string.quiz_correct_prefix);
+            getBinding().tvQuizFeedbackStatus.setTextColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_on_success_container));
+            getBinding().cardQuizFeedback.setCardBackgroundColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_success_container));
+            getBinding().cardQuizFeedback.setStrokeColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_success));
+        } else {
+            getBinding().tvQuizFeedbackStatus.setText(
+                    getString(R.string.quiz_incorrect_prefix) + question.getCorrectAnswer());
+            getBinding().tvQuizFeedbackStatus.setTextColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_on_error_container));
+            getBinding().cardQuizFeedback.setCardBackgroundColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_error_container));
+            getBinding().cardQuizFeedback.setStrokeColor(
+                    ContextCompat.getColor(requireContext(), R.color.status_error));
+        }
+
+        getBinding().tvQuizFeedback.setText(question.getExplanation());
         getBinding().cardQuizFeedback.setVisibility(View.VISIBLE);
 
         boolean isLast = currentIndex == questions.size() - 1;

@@ -1,11 +1,13 @@
 package com.culturalflashcards.app.adapters;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.culturalflashcards.app.R;
@@ -45,6 +47,9 @@ public class QuizOptionAdapter extends RecyclerView.Adapter<QuizOptionAdapter.Op
     }
 
     public void revealAnswer(int selectedIndex, int correctIndex) {
+        if (answered) {
+            return;
+        }
         this.selectedIndex = selectedIndex;
         this.correctIndex = correctIndex;
         this.answered = true;
@@ -87,19 +92,32 @@ public class QuizOptionAdapter extends RecyclerView.Adapter<QuizOptionAdapter.Op
 
             int strokeColor = ContextCompat.getColor(context, R.color.md_theme_outlineVariant);
             int bgColor = ContextCompat.getColor(context, R.color.md_theme_surfaceContainerLow);
+            int badgeBgColor = ContextCompat.getColor(context, R.color.md_theme_primaryContainer);
+            int badgeTextColor = ContextCompat.getColor(context, R.color.md_theme_onPrimaryContainer);
+            float cardAlpha = 1.0f;
 
             if (answered) {
                 if (position == correctIndex) {
                     strokeColor = ContextCompat.getColor(context, R.color.status_success);
                     bgColor = ContextCompat.getColor(context, R.color.status_success_container);
+                    badgeBgColor = ContextCompat.getColor(context, R.color.status_success);
+                    badgeTextColor = ContextCompat.getColor(context, R.color.md_theme_onPrimary);
                 } else if (position == selectedIndex) {
                     strokeColor = ContextCompat.getColor(context, R.color.status_error);
                     bgColor = ContextCompat.getColor(context, R.color.status_error_container);
+                    badgeBgColor = ContextCompat.getColor(context, R.color.status_error);
+                    badgeTextColor = ContextCompat.getColor(context, R.color.md_theme_onPrimary);
+                } else {
+                    cardAlpha = 0.65f;
                 }
             }
 
+            binding.cardOption.setAlpha(cardAlpha);
             binding.cardOption.setStrokeColor(strokeColor);
             binding.cardOption.setCardBackgroundColor(bgColor);
+            ViewCompat.setBackgroundTintList(binding.tvOptionLabel, ColorStateList.valueOf(badgeBgColor));
+            binding.tvOptionLabel.setTextColor(badgeTextColor);
+            binding.cardOption.setClickable(!answered);
             binding.cardOption.setEnabled(!answered);
             binding.cardOption.setOnClickListener(v -> {
                 if (!answered && listener != null) {

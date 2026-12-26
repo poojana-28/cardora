@@ -86,6 +86,7 @@ public class ExampleUnitTest {
         for (QuizQuestion q : filtered) {
             assertEquals(1L, q.getCategoryId());
             assertEquals(Flashcard.DIFFICULTY_MEDIUM, q.getDifficulty());
+            assertEquals(q.getOptions().get(q.getCorrectOptionIndex()), q.getCorrectAnswer());
         }
     }
 
