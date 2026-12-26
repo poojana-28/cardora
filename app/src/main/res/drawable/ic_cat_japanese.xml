@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Torii gate motif -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,5H21V7.2H3V5ZM5,8.5H19V10.2H5V8.5ZM7,10.2H9V20H7V10.2ZM15,10.2H17V20H15V10.2ZM11,7.2H13V9H11V7.2Z" />
+</vector>

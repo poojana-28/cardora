@@ -7,9 +7,11 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.culturalflashcards.app.R;
+import com.culturalflashcards.app.activities.CategoryDetailActivity;
 import com.culturalflashcards.app.adapters.CategoryAdapter;
 import com.culturalflashcards.app.adapters.FeaturedFlashcardAdapter;
 import com.culturalflashcards.app.databinding.FragmentHomeBinding;
@@ -54,12 +56,9 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> {
                 new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         getBinding().rvFeaturedFlashcards.setAdapter(featuredAdapter);
 
-        categoryAdapter = new CategoryAdapter(category -> {
-            if (getActivity() instanceof NavigationHost) {
-                ((NavigationHost) getActivity()).openFlashcardsForCategory(category.getId());
-            }
-        });
-        getBinding().rvCategories.setLayoutManager(new LinearLayoutManager(requireContext()));
+        categoryAdapter = new CategoryAdapter(category ->
+                startActivity(CategoryDetailActivity.createIntent(requireContext(), category.getId())));
+        getBinding().rvCategories.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         getBinding().rvCategories.setAdapter(categoryAdapter);
 
         getBinding().btnProfileShortcut.setOnClickListener(v -> navigateTo(Constants.NAV_PROFILE));
@@ -82,6 +81,14 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> {
         getBinding().cardContinueLearning.setOnClickListener(continueListener);
 
         refreshContent();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (isVisible()) {
+            refreshContent();
+        }
     }
 
     @Override

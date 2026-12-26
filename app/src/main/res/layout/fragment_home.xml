@@ -540,10 +540,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
-            android:paddingStart="@dimen/screen_padding_horizontal"
-            android:paddingEnd="@dimen/screen_padding_horizontal"
-            tools:itemCount="4"
-            tools:listitem="@layout/item_category" />
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            tools:itemCount="10"
+            tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            tools:listitem="@layout/item_category"
+            tools:spanCount="2" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

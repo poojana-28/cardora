@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Woven robe / garment motif -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,3L4,6.5L6.2,9.5L8,8.2V20H16V8.2L17.8,9.5L20,6.5L16,3L14,5.2C12.8,6.2 11.2,6.2 10,5.2L8,3Z" />
+    <path
+        android:fillColor="#EDE9FE"
+        android:pathData="M8,12.5H16V14.2H8V12.5Z" />
+</vector>

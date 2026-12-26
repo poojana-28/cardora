@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Djembe drum / rhythm motif -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M6,4H18L16.5,11.5C16.2,12.8 14.5,13.5 14,15L15,20H9L10,15C9.5,13.5 7.8,12.8 7.5,11.5L6,4Z" />
+    <path
+        android:fillColor="#EDE9FE"
+        android:pathData="M5.5,3H18.5V4.8H5.5V3Z" />
+</vector>
