@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cultural Flashcards</string>
+    <string name="splash_tagline">Explore cultures, one card at a time</string>
+    <string name="splash_footer_label">GLOBAL LEARNING COMPANION</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_quiz">Quiz</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Welcome back</string>
+    <string name="home_summary_title">Pick up where you left off and grow your cultural fluency.</string>
+    <string name="home_hero_badge">LEARNING PROGRESS</string>
+    <string name="home_profile_shortcut_desc">Open Profile</string>
+    <string name="home_fact_label">DAILY CULTURAL FACT</string>
+    <string name="home_continue_title">Continue Learning</string>
+    <string name="home_continue_cta">Resume Deck</string>
+    <string name="home_continue_complete_title">All caught up!</string>
+    <string name="home_continue_complete_body">You have mastered every flashcard. Review any deck or take a quiz to keep sharp.</string>
+    <string name="home_quiz_shortcut_title">Quick Cultural Quiz</string>
+    <string name="home_quiz_shortcut_body">Challenge yourself with 5 randomized questions from your decks.</string>
+    <string name="home_quiz_shortcut_cta">Start Quiz</string>
+    <string name="home_featured_title">Featured Flashcards</string>
+    <string name="home_featured_see_all">See all</string>
+    <string name="home_featured_tap_to_study">Tap to study</string>
+    <string name="home_categories_title">Explore Cultures</string>
+    <string name="home_categories_count_hint">10 cultural decks</string>
+    <string name="category_detail_cards_title">Cultural Flashcards</string>
+    <string name="home_cta_study">Study Cards</string>
+    <string name="home_cta_quiz">Take Quiz</string>
+    <string name="home_stat_mastered">Mastered</string>
+    <string name="home_stat_streak">Day Streak</string>
+    <string name="home_stat_saved">Saved</string>
+
+    <!-- Flashcards -->
+    <string name="flashcards_header">Explore cultural cards by category</string>
+    <string name="flashcard_filter_all">All</string>
+    <string name="flashcard_filter_saved">Saved</string>
+    <string name="flashcard_tap_to_reveal">Tap card to flip for answer</string>
+    <string name="flashcard_tap_to_hide">Tap card to flip back</string>
+    <string name="flashcard_front_label">CULTURAL TOPIC</string>
+    <string name="flashcard_back_label">ANSWER &amp; EXPLANATION</string>
+    <string name="flashcard_previous">Previous</string>
+    <string name="flashcard_next">Next</string>
+    <string name="flashcard_mark_mastered">Mark Mastered</string>
+    <string name="flashcard_mastered">Mastered</string>
+    <string name="flashcard_save">Bookmark</string>
+    <string name="flashcard_saved">Bookmarked</string>
+    <string name="flashcards_empty">No flashcards match this filter yet.</string>
+
+    <!-- Quiz -->
+    <string name="quiz_header">Test your cultural knowledge</string>
+    <string name="quiz_next">Next Question</string>
+    <string name="quiz_finish">Finish Quiz</string>
+    <string name="quiz_restart">Start New Quiz</string>
+    <string name="quiz_correct_prefix">Correct! </string>
+    <string name="quiz_incorrect_prefix">Not quite. </string>
+    <string name="quiz_complete_title">Quiz Complete!</string>
+    <string name="quiz_empty">Add at least 2 flashcards to start a quiz.</string>
+
+    <!-- Learn -->
+    <string name="learn_header">Guided cultural lessons</string>
+    <string name="learn_start_lesson">Open Deck</string>
+
+    <!-- Profile -->
+    <string name="profile_stats_title">Study Statistics</string>
+    <string name="profile_settings_title">Preferences</string>
+    <string name="profile_pronunciation">Show pronunciation hints</string>
+    <string name="profile_reset_progress">Reset Study Progress</string>
+    <string name="profile_reset_done">Study progress has been reset.</string>
+    <string name="profile_stat_mastery">Mastery</string>
+    <string name="profile_stat_quizzes">Quizzes</string>
+    <string name="profile_stat_accuracy">Accuracy</string>
+    <string name="profile_daily_goal_label">Daily Goal</string>
+</resources>
