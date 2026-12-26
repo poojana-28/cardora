@@ -43,6 +43,17 @@
     <string name="flashcard_difficulty_easy">Easy</string>
     <string name="flashcard_difficulty_medium">Medium</string>
     <string name="flashcard_difficulty_hard">Hard</string>
+    <string name="add_flashcard_title">Create Flashcard</string>
+    <string name="add_flashcard_category">Category</string>
+    <string name="add_flashcard_question_hint">Question or cultural term</string>
+    <string name="add_flashcard_pronunciation_hint">Pronunciation (optional)</string>
+    <string name="add_flashcard_answer_hint">Short answer</string>
+    <string name="add_flashcard_explanation_hint">Detailed cultural explanation</string>
+    <string name="add_flashcard_origin_hint">Region or community</string>
+    <string name="add_flashcard_difficulty">Difficulty Level</string>
+    <string name="add_flashcard_save">Save Flashcard</string>
+    <string name="add_flashcard_required_error">Please fill in question, short answer, and origin.</string>
+    <string name="add_flashcard_saved">Custom flashcard added!</string>
     <string name="flashcard_filter_all">All</string>
     <string name="flashcard_filter_saved">Saved</string>
     <string name="flashcard_tap_to_reveal">Tap card to flip for answer</string>

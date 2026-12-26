@@ -1,5 +1,7 @@
 package com.culturalflashcards.app.fragments;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -7,11 +9,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.culturalflashcards.app.R;
+import com.culturalflashcards.app.activities.AddFlashcardActivity;
 import com.culturalflashcards.app.databinding.FragmentFlashcardsBinding;
 import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
@@ -37,6 +42,14 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
     private String searchQuery = "";
     private boolean lastPronunciationEnabled = true;
     private int lastDataVersion;
+
+    private final ActivityResultLauncher<Intent> addCardLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    lastDataVersion = getRepository().getDataVersion();
+                    loadFlashcards(false);
+                }
+            });
 
     @NonNull
     @Override
@@ -77,6 +90,8 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
         buildFilterChips();
         buildDifficultyChips();
         setupSearchInput();
+        getBinding().fabAddFlashcard.setOnClickListener(v ->
+                addCardLauncher.launch(new Intent(requireContext(), AddFlashcardActivity.class)));
         loadFlashcards(false);
     }
 
@@ -101,7 +116,7 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
     @Override
     public void onTabReselected() {
         if (isBindingAvailable()) {
-            getBinding().getRoot().smoothScrollTo(0, 0);
+            getBinding().scrollFlashcards.smoothScrollTo(0, 0);
         }
     }
 
