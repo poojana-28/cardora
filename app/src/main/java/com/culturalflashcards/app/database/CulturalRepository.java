@@ -8,12 +8,11 @@ import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.LearnLesson;
 import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.models.UserProgress;
+import com.culturalflashcards.app.utilities.QuizEngine;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Single repository facade decoupling UI fragments from direct SQLite queries.
@@ -22,10 +21,12 @@ public class CulturalRepository {
 
     private static volatile CulturalRepository instance;
     private final DatabaseHelper databaseHelper;
+    private final QuizEngine quizEngine;
     private int dataVersion;
 
     private CulturalRepository(Context context) {
         this.databaseHelper = new DatabaseHelper(context);
+        this.quizEngine = new QuizEngine();
     }
 
     public static CulturalRepository getInstance(Context context) {
@@ -167,67 +168,22 @@ public class CulturalRepository {
         return null;
     }
 
+    public int countQuizQuestions(long categoryId, int difficultyFilter) {
+        return quizEngine.countMatchingQuestions(categoryId, difficultyFilter);
+    }
+
     /**
-     * Generates a shuffled list of multiple-choice questions from stored flashcards.
+     * Generates a shuffled list of multiple-choice questions from the quiz engine.
      */
     public List<QuizQuestion> buildQuizQuestions(int maxQuestions) {
         return buildQuizQuestions(0L, 0, maxQuestions);
     }
 
     /**
-     * Generates a shuffled list of multiple-choice questions filtered by category (0 = all)
-     * and difficulty level (0 = any). Distractors fall back to the full pool if needed.
+     * Generates a randomized quiz session filtered by category (0 = all)
+     * and difficulty level (0 = any) without duplicate questions.
      */
     public List<QuizQuestion> buildQuizQuestions(long categoryId, int difficultyFilter, int maxQuestions) {
-        List<Flashcard> allCards = databaseHelper.getAllFlashcards();
-        if (allCards.size() < 2) {
-            return Collections.emptyList();
-        }
-
-        List<Flashcard> pool = filterFlashcards(categoryId, false, difficultyFilter, null);
-        if (pool.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        List<Flashcard> shuffled = new ArrayList<>(pool);
-        Collections.shuffle(shuffled, new Random());
-
-        int count = Math.min(maxQuestions, shuffled.size());
-        List<QuizQuestion> questions = new ArrayList<>(count);
-        Random random = new Random();
-
-        for (int i = 0; i < count; i++) {
-            Flashcard target = shuffled.get(i);
-            List<String> options = new ArrayList<>();
-            options.add(target.getMeaning());
-
-            List<Flashcard> distractorPool = new ArrayList<>(allCards);
-            Collections.shuffle(distractorPool, random);
-            for (Flashcard candidate : distractorPool) {
-                if (options.size() >= Math.min(4, allCards.size())) {
-                    break;
-                }
-                if (candidate.getId() != target.getId()
-                        && !options.contains(candidate.getMeaning())) {
-                    options.add(candidate.getMeaning());
-                }
-            }
-
-            Collections.shuffle(options, random);
-            int correctIndex = options.indexOf(target.getMeaning());
-
-            String hint = target.getOrigin() + " • " + target.getDifficultyLabel();
-            String explanation = target.getTerm() + " — " + target.getCulturalNote();
-
-            questions.add(new QuizQuestion(
-                    target.getId(),
-                    "What does \"" + target.getTerm() + "\" mean?",
-                    hint,
-                    options,
-                    correctIndex,
-                    explanation
-            ));
-        }
-        return questions;
+        return quizEngine.createQuizSession(categoryId, difficultyFilter, maxQuestions);
     }
 }

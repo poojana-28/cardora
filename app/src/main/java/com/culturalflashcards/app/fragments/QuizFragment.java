@@ -136,10 +136,8 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         if (!isBindingAvailable()) {
             return;
         }
-        int available = getRepository()
-                .filterFlashcards(selectedCategoryId, false, selectedDifficulty, null)
-                .size();
-        getBinding().tvQuizAvailableCount.setText(available + " cards ready");
+        int available = getRepository().countQuizQuestions(selectedCategoryId, selectedDifficulty);
+        getBinding().tvQuizAvailableCount.setText(available + " questions ready");
         getBinding().btnStartQuiz.setEnabled(available > 0);
         getBinding().btnStartQuiz.setAlpha(available > 0 ? 1f : 0.5f);
     }

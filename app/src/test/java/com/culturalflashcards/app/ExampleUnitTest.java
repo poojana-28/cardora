@@ -10,12 +10,17 @@ import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.CategoryIconMapper;
 import com.culturalflashcards.app.utilities.Constants;
+import com.culturalflashcards.app.utilities.QuizEngine;
+import com.culturalflashcards.app.utilities.QuizQuestionBank;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
 
 import org.junit.Test;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
 /**
  * Local unit tests verifying core models, sample data, and progress math.
@@ -47,6 +52,41 @@ public class ExampleUnitTest {
                 Arrays.asList("A", "B", "C", "D"), 1, "Note");
         assertTrue(question.isCorrect(1));
         assertFalse(question.isCorrect(0));
+        assertEquals("B", question.getCorrectAnswer());
+    }
+
+    @Test
+    public void quizQuestionBank_has60ValidQuestions() {
+        List<QuizQuestion> bank = QuizQuestionBank.getAllQuestions();
+        assertTrue(bank.size() >= 60);
+        Set<Long> ids = new HashSet<>();
+        for (QuizQuestion q : bank) {
+            assertTrue(ids.add(q.getId()));
+            assertEquals(4, q.getOptions().size());
+            assertTrue(q.getCorrectOptionIndex() >= 0 && q.getCorrectOptionIndex() < 4);
+            assertFalse(q.getQuestion().isEmpty());
+            assertFalse(q.getExplanation().isEmpty());
+            assertFalse(q.getCategoryName().isEmpty());
+            assertTrue(q.getCategoryId() >= 1 && q.getCategoryId() <= 10);
+        }
+    }
+
+    @Test
+    public void quizEngine_filtersAndPreventsDuplicates() {
+        QuizEngine engine = new QuizEngine(QuizQuestionBank.getAllQuestions(), new Random(42));
+        List<QuizQuestion> session = engine.createQuizSession(0L, 0, 15);
+        assertEquals(15, session.size());
+        Set<Long> seenIds = new HashSet<>();
+        for (QuizQuestion q : session) {
+            assertTrue(seenIds.add(q.getId()));
+        }
+
+        List<QuizQuestion> filtered = engine.createQuizSession(1L, Flashcard.DIFFICULTY_MEDIUM, 10);
+        assertFalse(filtered.isEmpty());
+        for (QuizQuestion q : filtered) {
+            assertEquals(1L, q.getCategoryId());
+            assertEquals(Flashcard.DIFFICULTY_MEDIUM, q.getDifficulty());
+        }
     }
 
     @Test
