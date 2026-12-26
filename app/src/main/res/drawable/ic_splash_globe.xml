@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+
+    <!-- Outer soft halo ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M70,12 A58,58 0 1,1 69.99,12 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#40EDE9FE" />
+
+    <!-- Stylized globe sphere -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.16"
+        android:pathData="M70,28 A42,42 0 1,1 69.99,28 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M70,28 A42,42 0 1,1 69.99,28 Z"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF" />
+
+    <!-- Globe meridian arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M70,28 C52,46 52,94 70,112"
+        android:strokeWidth="2.2"
+        android:strokeColor="#DDD6FE" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M70,28 C88,46 88,94 70,112"
+        android:strokeWidth="2.2"
+        android:strokeColor="#DDD6FE" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M70,28 L70,112"
+        android:strokeWidth="1.6"
+        android:strokeColor="#99EDE9FE" />
+
+    <!-- Globe latitude lines -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,70 L112,70"
+        android:strokeWidth="2.0"
+        android:strokeColor="#DDD6FE" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,51 Q70,58 106,51"
+        android:strokeWidth="1.8"
+        android:strokeColor="#B3EDE9FE" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,89 Q70,82 106,89"
+        android:strokeWidth="1.8"
+        android:strokeColor="#B3EDE9FE" />
+
+    <!-- Floating miniature flashcard badge (bottom-right accent) -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M86,78 L112,74 Q117,73.3 118,78 L121,99 Q121.7,104 117,105 L91,109 Q86,109.7 85,105 L82,84 Q81.3,79 86,78 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M83,82 L109,82 Q114,82 114,87 L114,108 Q114,113 109,113 L83,113 Q78,113 78,108 L78,87 Q78,82 83,82 Z" />
+    <path
+        android:fillColor="#4C1D95"
+        android:pathData="M85,93h22v3.5h-22z" />
+    <path
+        android:fillColor="#4338CA"
+        android:pathData="M85,100h15v3h-15z" />
+
+    <!-- Tiny sparkle accents -->
+    <path
+        android:fillColor="#EDE9FE"
+        android:pathData="M24,34 L26,28 L28,34 L34,36 L28,38 L26,44 L24,38 L18,36 Z" />
+    <path
+        android:fillColor="#C7D2FE"
+        android:pathData="M114,32 L115.5,27.5 L117,32 L121.5,33.5 L117,35 L115.5,39.5 L114,35 L109.5,33.5 Z" />
+</vector>

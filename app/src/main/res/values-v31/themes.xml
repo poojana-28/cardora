@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ (API 31+) seamless system splash transition into SplashActivity -->
+    <style name="Theme.CulturalFlashcards.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_purple_900</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_globe</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

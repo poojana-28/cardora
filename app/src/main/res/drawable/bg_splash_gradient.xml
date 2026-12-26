@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base Deep Purple -> Indigo diagonal gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="@color/brand_purple_800"
+                android:endColor="@color/brand_indigo_600"
+                android:startColor="@color/brand_purple_900"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Soft top-right lavender ambient glow -->
+    <item
+        android:right="-120dp"
+        android:top="-120dp">
+        <shape android:shape="oval">
+            <size
+                android:width="360dp"
+                android:height="360dp" />
+            <gradient
+                android:centerColor="#28DDD6FE"
+                android:endColor="#00DDD6FE"
+                android:gradientRadius="180dp"
+                android:startColor="#38DDD6FE"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- Soft bottom-left indigo/lavender ambient glow -->
+    <item
+        android:bottom="-140dp"
+        android:left="-120dp">
+        <shape android:shape="oval">
+            <size
+                android:width="380dp"
+                android:height="380dp" />
+            <gradient
+                android:centerColor="#24A5B4FC"
+                android:endColor="#00A5B4FC"
+                android:gradientRadius="190dp"
+                android:startColor="#33C4B5FD"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
