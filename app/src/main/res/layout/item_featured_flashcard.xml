@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Cultural.Card"
+    android:layout_width="224dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/spacing_sm_med">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_medium">
+
+        <TextView
+            android:id="@+id/tv_featured_origin"
+            style="@style/Widget.Cultural.BadgePill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Japan" />
+
+        <TextView
+            android:id="@+id/tv_featured_term"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Cultural.TitleLarge"
+            tools:text="Itadakimasu" />
+
+        <TextView
+            android:id="@+id/tv_featured_pronunciation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxsmall"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Cultural.Caption"
+            android:textColor="@color/md_theme_secondary"
+            android:textStyle="italic"
+            tools:text="ee-tah-dah-kee-mah-soo" />
+
+        <TextView
+            android:id="@+id/tv_featured_meaning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:minLines="2"
+            android:textAppearance="@style/TextAppearance.Cultural.Body"
+            tools:text="I humbly receive" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:layout_marginBottom="@dimen/spacing_small"
+            android:background="@color/divider_subtle" />
+
+        <TextView
+            android:id="@+id/tv_featured_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textAppearance="@style/TextAppearance.Cultural.Badge"
+            android:textColor="@color/md_theme_primary"
+            tools:text="Tap to study" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
