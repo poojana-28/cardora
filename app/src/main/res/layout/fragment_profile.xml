@@ -379,6 +379,39 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginBottom="@dimen/spacing_sm_med"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/profile_achievements_title"
+                android:textAppearance="@style/TextAppearance.Cultural.SectionHeader" />
+
+            <TextView
+                android:id="@+id/tv_profile_achievements_count"
+                style="@style/Widget.Cultural.BadgePill.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="2 / 6 Unlocked" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_achievements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="6"
+            tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            tools:listitem="@layout/item_achievement"
+            tools:spanCount="2" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

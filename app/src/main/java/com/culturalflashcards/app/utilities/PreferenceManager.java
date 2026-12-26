@@ -93,9 +93,54 @@ public class PreferenceManager {
                 .remove(Constants.KEY_COMPLETED_LESSONS)
                 .remove(Constants.KEY_LAST_CHALLENGE_DATE)
                 .remove(Constants.KEY_LAST_CHALLENGE_POINTS)
+                .remove(Constants.KEY_EXPLORED_CATEGORIES)
+                .remove(Constants.KEY_PERFECT_QUIZ_ACHIEVED)
+                .remove(Constants.KEY_UNLOCKED_ACHIEVEMENTS)
                 .putInt(Constants.KEY_TOTAL_POINTS, 0)
                 .putInt(Constants.KEY_CHALLENGES_COMPLETED, 0)
                 .apply();
+    }
+
+    public void markCategoryExplored(long categoryId) {
+        if (categoryId <= 0) {
+            return;
+        }
+        Set<String> existing = preferences.getStringSet(Constants.KEY_EXPLORED_CATEGORIES, null);
+        Set<String> updated = existing == null ? new HashSet<>() : new HashSet<>(existing);
+        if (updated.add(String.valueOf(categoryId))) {
+            preferences.edit().putStringSet(Constants.KEY_EXPLORED_CATEGORIES, updated).apply();
+        }
+    }
+
+    public int getExploredCategoriesCount() {
+        Set<String> explored = preferences.getStringSet(Constants.KEY_EXPLORED_CATEGORIES, null);
+        return explored == null ? 0 : explored.size();
+    }
+
+    public void markPerfectQuizAchieved() {
+        preferences.edit().putBoolean(Constants.KEY_PERFECT_QUIZ_ACHIEVED, true).apply();
+    }
+
+    public boolean hasPerfectQuizAchieved() {
+        return preferences.getBoolean(Constants.KEY_PERFECT_QUIZ_ACHIEVED, false);
+    }
+
+    public boolean isAchievementUnlocked(String achievementId) {
+        Set<String> unlocked = preferences.getStringSet(Constants.KEY_UNLOCKED_ACHIEVEMENTS, null);
+        return unlocked != null && unlocked.contains(achievementId);
+    }
+
+    public boolean unlockAchievement(String achievementId) {
+        if (achievementId == null) {
+            return false;
+        }
+        Set<String> existing = preferences.getStringSet(Constants.KEY_UNLOCKED_ACHIEVEMENTS, null);
+        Set<String> updated = existing == null ? new HashSet<>() : new HashSet<>(existing);
+        if (updated.add(achievementId)) {
+            preferences.edit().putStringSet(Constants.KEY_UNLOCKED_ACHIEVEMENTS, updated).apply();
+            return true;
+        }
+        return false;
     }
 
     /**

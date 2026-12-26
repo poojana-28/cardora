@@ -18,6 +18,7 @@ import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.models.QuizReviewItem;
+import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.Constants;
 import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
@@ -282,6 +283,11 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
 
         getRepository().recordQuizResult(
                 selectedCategoryName, getDifficultyLabel(selectedDifficulty), score, total);
+        if (score == total && total > 0) {
+            getPreferenceManager().markPerfectQuizAchieved();
+        }
+        AchievementManager.evaluateAndSync(
+                getRepository().getUserProgress(), getPreferenceManager());
 
         getBinding().layoutQuizContent.setVisibility(View.GONE);
         getBinding().layoutQuizResult.setVisibility(View.VISIBLE);

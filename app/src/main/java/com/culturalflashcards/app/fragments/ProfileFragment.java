@@ -7,18 +7,26 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.culturalflashcards.app.R;
+import com.culturalflashcards.app.adapters.AchievementAdapter;
 import com.culturalflashcards.app.databinding.FragmentProfileBinding;
+import com.culturalflashcards.app.models.Achievement;
 import com.culturalflashcards.app.models.UserProgress;
+import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.NavigationHost;
 import com.culturalflashcards.app.utilities.UiUtils;
+
+import java.util.List;
 
 /**
  * Profile section displaying comprehensive learning progress statistics,
  * progress indicators, challenge points, and learner preferences.
  */
 public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
+
+    private AchievementAdapter achievementAdapter;
 
     @NonNull
     @Override
@@ -29,6 +37,10 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
     @Override
     protected void setupViews(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        achievementAdapter = new AchievementAdapter();
+        getBinding().rvAchievements.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+        getBinding().rvAchievements.setAdapter(achievementAdapter);
+
         getBinding().switchPronunciation.setChecked(
                 getPreferenceManager().isShowPronunciationEnabled());
         getBinding().switchPronunciation.setOnCheckedChangeListener((buttonView, isChecked) ->
@@ -115,5 +127,17 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
 
         getBinding().tvProfileSavedCount.setText(
                 progress.getBookmarkedCards() + " saved cards • Tap to review");
+
+        List<Achievement> achievements = AchievementManager.evaluateAndSync(
+                progress, getPreferenceManager());
+        int unlockedCount = 0;
+        for (Achievement badge : achievements) {
+            if (badge.isUnlocked()) {
+                unlockedCount++;
+            }
+        }
+        getBinding().tvProfileAchievementsCount.setText(
+                unlockedCount + " / " + achievements.size() + " Unlocked");
+        achievementAdapter.submitList(achievements);
     }
 }
