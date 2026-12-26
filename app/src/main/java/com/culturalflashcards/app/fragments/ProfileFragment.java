@@ -96,6 +96,10 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
     private void showEditProfileDialog() {
         EditText input = new EditText(requireContext());
         input.setHint(R.string.profile_edit_name_hint);
+        input.setSingleLine(true);
+        input.setFilters(new android.text.InputFilter[]{
+                new android.text.InputFilter.LengthFilter(40)
+        });
         input.setText(getPreferenceManager().getLearnerName());
         int pad = getResources().getDimensionPixelSize(R.dimen.spacing_medium);
         input.setPadding(pad, pad, pad, pad);
@@ -110,6 +114,9 @@ public class ProfileFragment extends BaseFragment<FragmentProfileBinding> {
                     if (!TextUtils.isEmpty(updated)) {
                         getPreferenceManager().setLearnerName(updated);
                         refreshStats();
+                    } else if (isBindingAvailable()) {
+                        UiUtils.showSnackbar(getBinding().getRoot(),
+                                getString(R.string.profile_name_empty_error));
                     }
                 })
                 .show();

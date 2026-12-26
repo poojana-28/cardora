@@ -268,11 +268,11 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         }
 
         getBinding().tvQuizFeedback.setText(question.getExplanation());
-        getBinding().cardQuizFeedback.setVisibility(View.VISIBLE);
+        UiUtils.fadeInView(getBinding().cardQuizFeedback);
 
         boolean isLast = currentIndex == questions.size() - 1;
         getBinding().btnQuizNext.setText(isLast ? R.string.quiz_finish : R.string.quiz_next);
-        getBinding().btnQuizNext.setVisibility(View.VISIBLE);
+        UiUtils.fadeInView(getBinding().btnQuizNext);
     }
 
     private void moveToNextQuestion() {

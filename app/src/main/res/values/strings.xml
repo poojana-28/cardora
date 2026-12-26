@@ -170,4 +170,7 @@
     <string name="profile_reset_confirm_title">Reset Learning Progress?</string>
     <string name="profile_reset_confirm_message">This will clear mastered cards, viewed counts, quiz history, challenge points, and unlocked achievements. Bookmarked cards will also be cleared.</string>
     <string name="profile_reset_confirm_action">Reset</string>
+    <string name="add_flashcard_save_error">Could not save flashcard. Please try again.</string>
+    <string name="profile_name_empty_error">Please enter a learner name.</string>
+    <string name="daily_challenge_unavailable_error">Daily challenge questions are currently unavailable.</string>
 </resources>

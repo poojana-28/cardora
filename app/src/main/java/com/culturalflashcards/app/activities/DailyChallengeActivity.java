@@ -18,6 +18,7 @@ import com.culturalflashcards.app.databinding.ActivityDailyChallengeBinding;
 import com.culturalflashcards.app.models.QuizQuestion;
 import com.culturalflashcards.app.utilities.AchievementManager;
 import com.culturalflashcards.app.utilities.DailyChallengeManager;
+import com.culturalflashcards.app.utilities.UiUtils;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -106,6 +107,8 @@ public class DailyChallengeActivity extends AppCompatActivity {
         questions.clear();
         questions.addAll(challengeManager.buildDailyChallengeQuestions(dayOfYear, new Random()));
         if (questions.isEmpty()) {
+            UiUtils.showSnackbar(binding.getRoot(),
+                    getString(R.string.daily_challenge_unavailable_error));
             return;
         }
 

@@ -43,4 +43,14 @@ public final class UiUtils {
     public static String formatPercent(int percent) {
         return Math.max(0, Math.min(100, percent)) + "%";
     }
+
+    public static void fadeInView(View view) {
+        if (view == null) {
+            return;
+        }
+        view.animate().cancel();
+        view.setAlpha(0f);
+        view.setVisibility(View.VISIBLE);
+        view.animate().alpha(1f).setDuration(220L).start();
+    }
 }

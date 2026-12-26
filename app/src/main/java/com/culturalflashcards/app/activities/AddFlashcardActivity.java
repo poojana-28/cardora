@@ -100,8 +100,22 @@ public class AddFlashcardActivity extends AppCompatActivity {
         String origin = textOf(binding.etOrigin);
         String explanation = textOf(binding.etExplanation);
 
-        if (TextUtils.isEmpty(question) || TextUtils.isEmpty(shortAnswer)
-                || TextUtils.isEmpty(origin) || selectedCategory == null) {
+        if (TextUtils.isEmpty(question)) {
+            binding.etQuestion.setError(getString(R.string.add_flashcard_required_error));
+            binding.etQuestion.requestFocus();
+            return;
+        }
+        if (TextUtils.isEmpty(shortAnswer)) {
+            binding.etShortAnswer.setError(getString(R.string.add_flashcard_required_error));
+            binding.etShortAnswer.requestFocus();
+            return;
+        }
+        if (TextUtils.isEmpty(origin)) {
+            binding.etOrigin.setError(getString(R.string.add_flashcard_required_error));
+            binding.etOrigin.requestFocus();
+            return;
+        }
+        if (selectedCategory == null) {
             UiUtils.showSnackbar(binding.getRoot(), getString(R.string.add_flashcard_required_error));
             return;
         }
@@ -126,6 +140,8 @@ public class AddFlashcardActivity extends AppCompatActivity {
             UiUtils.showToast(this, getString(R.string.add_flashcard_saved));
             setResult(RESULT_OK);
             finish();
+        } else {
+            UiUtils.showSnackbar(binding.getRoot(), getString(R.string.add_flashcard_save_error));
         }
     }
 
