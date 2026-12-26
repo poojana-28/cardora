@@ -59,6 +59,48 @@ public class CulturalRepository {
         return databaseHelper.getBookmarkedFlashcards();
     }
 
+    /**
+     * Filters flashcards by category/saved state, difficulty level (0 = any), and search query.
+     */
+    public List<Flashcard> filterFlashcards(long categoryId, boolean savedOnly,
+                                            int difficultyFilter, String query) {
+        List<Flashcard> base;
+        if (savedOnly) {
+            base = databaseHelper.getBookmarkedFlashcards();
+        } else if (categoryId > 0) {
+            base = databaseHelper.getFlashcardsByCategory(categoryId);
+        } else {
+            base = databaseHelper.getAllFlashcards();
+        }
+
+        String normalizedQuery = query == null ? "" : query.trim().toLowerCase();
+        if (difficultyFilter <= 0 && normalizedQuery.isEmpty()) {
+            return base;
+        }
+
+        List<Flashcard> filtered = new ArrayList<>();
+        for (Flashcard card : base) {
+            if (difficultyFilter > 0 && card.getDifficulty() != difficultyFilter) {
+                continue;
+            }
+            if (!normalizedQuery.isEmpty()) {
+                boolean matches = containsIgnoreCase(card.getQuestion(), normalizedQuery)
+                        || containsIgnoreCase(card.getShortAnswer(), normalizedQuery)
+                        || containsIgnoreCase(card.getOrigin(), normalizedQuery)
+                        || containsIgnoreCase(card.getCategoryName(), normalizedQuery);
+                if (!matches) {
+                    continue;
+                }
+            }
+            filtered.add(card);
+        }
+        return filtered;
+    }
+
+    private boolean containsIgnoreCase(String value, String lowerQuery) {
+        return value != null && value.toLowerCase().contains(lowerQuery);
+    }
+
     public long addFlashcard(Flashcard flashcard) {
         long id = databaseHelper.insertFlashcard(flashcard);
         if (id > 0) {

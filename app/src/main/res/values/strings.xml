@@ -38,6 +38,11 @@
 
     <!-- Flashcards -->
     <string name="flashcards_header">Explore cultural cards by category</string>
+    <string name="flashcards_search_hint">Search term, meaning, or origin</string>
+    <string name="flashcard_difficulty_all">Any Level</string>
+    <string name="flashcard_difficulty_easy">Easy</string>
+    <string name="flashcard_difficulty_medium">Medium</string>
+    <string name="flashcard_difficulty_hard">Hard</string>
     <string name="flashcard_filter_all">All</string>
     <string name="flashcard_filter_saved">Saved</string>
     <string name="flashcard_tap_to_reveal">Tap card to flip for answer</string>

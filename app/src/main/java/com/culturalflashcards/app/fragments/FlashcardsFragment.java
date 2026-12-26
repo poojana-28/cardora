@@ -1,6 +1,8 @@
 package com.culturalflashcards.app.fragments;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +33,8 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
 
     private FlashcardDeckController deckController;
     private long activeFilterId = FILTER_ALL;
+    private int activeDifficultyFilter;
+    private String searchQuery = "";
     private boolean lastPronunciationEnabled = true;
     private int lastDataVersion;
 
@@ -71,6 +75,8 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
         lastDataVersion = getRepository().getDataVersion();
 
         buildFilterChips();
+        buildDifficultyChips();
+        setupSearchInput();
         loadFlashcards(false);
     }
 
@@ -139,6 +145,50 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
         getBinding().chipGroupFilters.addView(chip);
     }
 
+    private void setupSearchInput() {
+        getBinding().etSearchFlashcards.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                searchQuery = s == null ? "" : s.toString();
+                loadFlashcards(false);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    private void buildDifficultyChips() {
+        getBinding().chipGroupDifficulty.removeAllViews();
+        addDifficultyChip(0, getString(R.string.flashcard_difficulty_all));
+        addDifficultyChip(Flashcard.DIFFICULTY_EASY, getString(R.string.flashcard_difficulty_easy));
+        addDifficultyChip(Flashcard.DIFFICULTY_MEDIUM, getString(R.string.flashcard_difficulty_medium));
+        addDifficultyChip(Flashcard.DIFFICULTY_HARD, getString(R.string.flashcard_difficulty_hard));
+    }
+
+    private void addDifficultyChip(int difficultyLevel, String label) {
+        Chip chip = new Chip(requireContext());
+        chip.setText(label);
+        chip.setTag(difficultyLevel);
+        chip.setCheckable(true);
+        chip.setChecked(difficultyLevel == activeDifficultyFilter);
+        chip.setCheckedIconVisible(false);
+        chip.setChipBackgroundColorResource(R.color.chip_bg_selector);
+        chip.setTextColor(ContextCompat.getColorStateList(requireContext(), R.color.chip_text_selector));
+        chip.setChipStrokeColorResource(R.color.chip_stroke_selector);
+        chip.setChipStrokeWidthResource(R.dimen.stroke_hairline);
+        chip.setOnClickListener(v -> {
+            activeDifficultyFilter = difficultyLevel;
+            loadFlashcards(false);
+        });
+        getBinding().chipGroupDifficulty.addView(chip);
+    }
+
     private void syncChipSelection() {
         for (int i = 0; i < getBinding().chipGroupFilters.getChildCount(); i++) {
             View child = getBinding().chipGroupFilters.getChildAt(i);
@@ -154,14 +204,10 @@ public class FlashcardsFragment extends BaseFragment<FragmentFlashcardsBinding> 
         }
         deckController.setShowPronunciation(getPreferenceManager().isShowPronunciationEnabled());
 
-        List<Flashcard> cards;
-        if (activeFilterId == FILTER_SAVED) {
-            cards = getRepository().getBookmarkedFlashcards();
-        } else if (activeFilterId == FILTER_ALL) {
-            cards = getRepository().getAllFlashcards();
-        } else {
-            cards = getRepository().getFlashcardsByCategory(activeFilterId);
-        }
+        boolean savedOnly = activeFilterId == FILTER_SAVED;
+        long categoryId = savedOnly || activeFilterId == FILTER_ALL ? 0L : activeFilterId;
+        List<Flashcard> cards = getRepository().filterFlashcards(
+                categoryId, savedOnly, activeDifficultyFilter, searchQuery);
 
         deckController.submitCards(cards, preserveIndex);
         getBinding().cardEmptyFlashcards.setVisibility(cards.isEmpty() ? View.VISIBLE : View.GONE);
