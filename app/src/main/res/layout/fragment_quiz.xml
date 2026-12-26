@@ -381,75 +381,237 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- STAGE 3: RESULT CARD (Hero Gradient) -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_quiz_result"
-            style="@style/Widget.Cultural.Card.Hero"
+        <!-- STAGE 3: PROFESSIONAL RESULT SCREEN -->
+        <LinearLayout
+            android:id="@+id/layout_quiz_result"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_large"
+            android:orientation="vertical"
             android:visibility="gone">
 
-            <LinearLayout
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_quiz_result"
+                style="@style/Widget.Cultural.Card.Hero"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_gradient"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="@dimen/spacing_xlarge">
-
-                <ImageView
-                    android:layout_width="@dimen/avatar_size"
-                    android:layout_height="@dimen/avatar_size"
-                    android:background="@drawable/bg_stat_tile"
-                    android:contentDescription="@null"
-                    android:padding="@dimen/spacing_medium"
-                    android:src="@drawable/ic_trophy"
-                    app:tint="@color/hero_on_primary" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_medium"
-                    android:text="@string/quiz_complete_title"
-                    android:textAppearance="@style/TextAppearance.Cultural.Headline"
-                    android:textColor="@color/hero_on_primary" />
-
-                <TextView
-                    android:id="@+id/tv_quiz_score"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_small"
-                    android:textAppearance="@style/TextAppearance.Cultural.TitleLarge"
-                    android:textColor="@color/hero_on_secondary"
-                    tools:text="4 / 5 correct (80%)" />
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_large"
-                    android:orientation="horizontal">
+                    android:background="@drawable/bg_hero_gradient"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_large">
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quiz_complete_title"
+                        android:textAppearance="@style/TextAppearance.Cultural.Headline"
+                        android:textColor="@color/hero_on_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_result_performance_msg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xsmall"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.Cultural.Body"
+                        android:textColor="@color/hero_on_secondary"
+                        tools:text="Great job! Your cultural knowledge is growing strong." />
+
+                    <!-- Circular Score Visualization -->
+                    <FrameLayout
+                        android:layout_width="136dp"
+                        android:layout_height="136dp"
+                        android:layout_marginTop="@dimen/spacing_medium">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/progress_result_accuracy"
+                            android:layout_width="136dp"
+                            android:layout_height="136dp"
+                            android:layout_gravity="center"
+                            app:indicatorColor="@color/hero_on_primary"
+                            app:indicatorSize="136dp"
+                            app:trackColor="#38FFFFFF"
+                            app:trackCornerRadius="6dp"
+                            app:trackThickness="10dp"
+                            tools:progress="80" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_result_accuracy_center"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:textColor="@color/hero_on_primary"
+                                android:textSize="26sp"
+                                tools:text="80%" />
+
+                            <TextView
+                                android:id="@+id/tv_quiz_score"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Cultural.Badge"
+                                android:textColor="@color/hero_on_secondary"
+                                tools:text="Score: 4 / 5" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Total / Correct / Incorrect Breakdown Tiles -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/spacing_xsmall"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_stat_tile"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_sm_med">
+
+                            <TextView
+                                android:id="@+id/tv_result_total"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Cultural.TitleLarge"
+                                android:textColor="@color/hero_on_primary"
+                                tools:text="5" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/quiz_result_total"
+                                android:textAppearance="@style/TextAppearance.Cultural.Badge"
+                                android:textColor="@color/hero_on_secondary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_xsmall"
+                            android:layout_marginEnd="@dimen/spacing_xsmall"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_stat_tile"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_sm_med">
+
+                            <TextView
+                                android:id="@+id/tv_result_correct"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Cultural.TitleLarge"
+                                android:textColor="@color/hero_on_primary"
+                                tools:text="4" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/quiz_result_correct"
+                                android:textAppearance="@style/TextAppearance.Cultural.Badge"
+                                android:textColor="@color/hero_on_secondary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_xsmall"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_stat_tile"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_sm_med">
+
+                            <TextView
+                                android:id="@+id/tv_result_incorrect"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Cultural.TitleLarge"
+                                android:textColor="@color/hero_on_primary"
+                                tools:text="1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/quiz_result_incorrect"
+                                android:textAppearance="@style/TextAppearance.Cultural.Badge"
+                                android:textColor="@color/hero_on_secondary" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Action Buttons -->
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_quiz_restart"
+                        android:id="@+id/btn_quiz_review"
                         style="@style/Widget.Cultural.Button.HeroPrimary"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/spacing_xsmall"
-                        android:layout_weight="1"
-                        android:text="@string/quiz_restart" />
+                        android:layout_marginTop="@dimen/spacing_medium"
+                        android:text="@string/quiz_result_review" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_quiz_result_setup"
-                        style="@style/Widget.Cultural.Button.HeroOutlined"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_xsmall"
-                        android:layout_weight="1"
-                        android:text="@string/quiz_change_setup" />
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_quiz_restart"
+                            style="@style/Widget.Cultural.Button.HeroOutlined"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/spacing_xsmall"
+                            android:layout_weight="1"
+                            android:text="@string/quiz_result_retry" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_quiz_return_home"
+                            style="@style/Widget.Cultural.Button.HeroOutlined"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_xsmall"
+                            android:layout_weight="1"
+                            android:text="@string/quiz_result_home" />
+                    </LinearLayout>
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Expandable Answer Review List -->
+            <LinearLayout
+                android:id="@+id/layout_quiz_review"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_large"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm_med"
+                    android:text="@string/quiz_review_section_title"
+                    android:textAppearance="@style/TextAppearance.Cultural.SectionHeader" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_quiz_review"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_quiz_review" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

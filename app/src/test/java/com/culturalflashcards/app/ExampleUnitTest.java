@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.QuizQuestion;
+import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.CategoryIconMapper;
 import com.culturalflashcards.app.utilities.Constants;
@@ -44,6 +45,12 @@ public class ExampleUnitTest {
         UserProgress progress = new UserProgress(12, 6, 2, 3, 2, 8, 10, 0L);
         assertEquals(50, progress.getMasteryPercent());
         assertEquals(80, progress.getQuizAccuracyPercent());
+
+        QuizResult result = new QuizResult(1L, "Indian Culture", "Easy", 5, 4, 1, 80, 1000L);
+        assertEquals(5, result.getTotalQuestions());
+        assertEquals(4, result.getCorrectAnswers());
+        assertEquals(1, result.getIncorrectAnswers());
+        assertEquals(80, result.getAccuracyPercent());
     }
 
     @Test

@@ -90,6 +90,19 @@
     <string name="quiz_correct_prefix">Correct!</string>
     <string name="quiz_incorrect_prefix">Incorrect — Correct answer: </string>
     <string name="quiz_complete_title">Quiz Complete!</string>
+    <string name="quiz_result_total">Total</string>
+    <string name="quiz_result_correct">Correct</string>
+    <string name="quiz_result_incorrect">Incorrect</string>
+    <string name="quiz_result_accuracy_label">Accuracy</string>
+    <string name="quiz_result_review">Review Answers</string>
+    <string name="quiz_result_hide_review">Hide Review</string>
+    <string name="quiz_result_retry">Retry Quiz</string>
+    <string name="quiz_result_home">Return Home</string>
+    <string name="quiz_review_section_title">Answer Review</string>
+    <string name="quiz_perf_excellent">Outstanding! You have deep cultural fluency.</string>
+    <string name="quiz_perf_great">Great job! Your cultural knowledge is growing strong.</string>
+    <string name="quiz_perf_good">Good effort! A quick flashcard review will boost your score.</string>
+    <string name="quiz_perf_keep_going">Keep exploring! Try reviewing the deck and retry the quiz.</string>
     <string name="quiz_empty">Add at least 2 flashcards to start a quiz.</string>
 
     <!-- Learn -->

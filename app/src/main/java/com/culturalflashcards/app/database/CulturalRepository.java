@@ -7,6 +7,7 @@ import com.culturalflashcards.app.models.DailyFact;
 import com.culturalflashcards.app.models.Flashcard;
 import com.culturalflashcards.app.models.LearnLesson;
 import com.culturalflashcards.app.models.QuizQuestion;
+import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.QuizEngine;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
@@ -132,6 +133,18 @@ public class CulturalRepository {
 
     public void recordQuizResult(int correct, int total) {
         databaseHelper.recordQuizResult(correct, total);
+        dataVersion++;
+    }
+
+    public long recordQuizResult(String categoryName, String difficultyLabel,
+                                 int correct, int total) {
+        long id = databaseHelper.recordQuizResult(categoryName, difficultyLabel, correct, total);
+        dataVersion++;
+        return id;
+    }
+
+    public List<QuizResult> getRecentQuizResults(int limit) {
+        return databaseHelper.getRecentQuizResults(limit);
     }
 
     public int getDataVersion() {

@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import com.culturalflashcards.app.models.CultureCategory;
 import com.culturalflashcards.app.models.Flashcard;
+import com.culturalflashcards.app.models.QuizResult;
 import com.culturalflashcards.app.models.UserProgress;
 import com.culturalflashcards.app.utilities.Constants;
 import com.culturalflashcards.app.utilities.SampleDataProvider;
@@ -49,6 +50,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_PROG_CORRECT = "correct_answers";
     private static final String COL_PROG_TOTAL_ANSWERS = "total_answers";
     private static final String COL_PROG_LAST_STUDY = "last_study_ts";
+
+    // Quiz history columns
+    private static final String COL_HIST_ID = "id";
+    private static final String COL_HIST_CATEGORY = "category_name";
+    private static final String COL_HIST_DIFFICULTY = "difficulty_label";
+    private static final String COL_HIST_TOTAL = "total_questions";
+    private static final String COL_HIST_CORRECT = "correct_answers";
+    private static final String COL_HIST_INCORRECT = "incorrect_answers";
+    private static final String COL_HIST_ACCURACY = "accuracy_percent";
+    private static final String COL_HIST_COMPLETED_AT = "completed_at";
 
     public DatabaseHelper(Context context) {
         super(context.getApplicationContext(), Constants.DATABASE_NAME, null, Constants.DATABASE_VERSION);
@@ -97,11 +108,23 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_PROG_LAST_STUDY + " INTEGER NOT NULL DEFAULT 0"
                 + ")");
 
+        db.execSQL("CREATE TABLE " + Constants.TABLE_QUIZ_HISTORY + " ("
+                + COL_HIST_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_HIST_CATEGORY + " TEXT NOT NULL, "
+                + COL_HIST_DIFFICULTY + " TEXT NOT NULL, "
+                + COL_HIST_TOTAL + " INTEGER NOT NULL, "
+                + COL_HIST_CORRECT + " INTEGER NOT NULL, "
+                + COL_HIST_INCORRECT + " INTEGER NOT NULL, "
+                + COL_HIST_ACCURACY + " INTEGER NOT NULL, "
+                + COL_HIST_COMPLETED_AT + " INTEGER NOT NULL"
+                + ")");
+
         seedInitialData(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + Constants.TABLE_QUIZ_HISTORY);
         db.execSQL("DROP TABLE IF EXISTS " + Constants.TABLE_FLASHCARDS);
         db.execSQL("DROP TABLE IF EXISTS " + Constants.TABLE_CATEGORIES);
         db.execSQL("DROP TABLE IF EXISTS " + Constants.TABLE_PROGRESS);
@@ -240,14 +263,61 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public void recordQuizResult(int correctCount, int totalCount) {
+        recordQuizResult("All Categories", "Any Level", correctCount, totalCount);
+    }
+
+    public long recordQuizResult(String categoryName, String difficultyLabel,
+                                 int correctCount, int totalCount) {
         SQLiteDatabase db = getWritableDatabase();
+        long now = System.currentTimeMillis();
+        int incorrectCount = Math.max(0, totalCount - correctCount);
+        int accuracy = totalCount > 0 ? Math.round((correctCount * 100f) / totalCount) : 0;
+
         db.execSQL("UPDATE " + Constants.TABLE_PROGRESS + " SET "
                 + COL_PROG_QUIZZES + " = " + COL_PROG_QUIZZES + " + 1, "
                 + COL_PROG_CORRECT + " = " + COL_PROG_CORRECT + " + ?, "
                 + COL_PROG_TOTAL_ANSWERS + " = " + COL_PROG_TOTAL_ANSWERS + " + ?, "
                 + COL_PROG_LAST_STUDY + " = ? "
                 + "WHERE " + COL_PROG_ID + " = 1",
-                new Object[]{correctCount, totalCount, System.currentTimeMillis()});
+                new Object[]{correctCount, totalCount, now});
+
+        ContentValues hist = new ContentValues();
+        hist.put(COL_HIST_CATEGORY, categoryName != null ? categoryName : "All");
+        hist.put(COL_HIST_DIFFICULTY, difficultyLabel != null ? difficultyLabel : "Any Level");
+        hist.put(COL_HIST_TOTAL, totalCount);
+        hist.put(COL_HIST_CORRECT, correctCount);
+        hist.put(COL_HIST_INCORRECT, incorrectCount);
+        hist.put(COL_HIST_ACCURACY, accuracy);
+        hist.put(COL_HIST_COMPLETED_AT, now);
+        return db.insert(Constants.TABLE_QUIZ_HISTORY, null, hist);
+    }
+
+    public List<QuizResult> getRecentQuizResults(int limit) {
+        List<QuizResult> results = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        try (Cursor cursor = db.query(
+                Constants.TABLE_QUIZ_HISTORY,
+                null,
+                null,
+                null,
+                null,
+                null,
+                COL_HIST_COMPLETED_AT + " DESC",
+                String.valueOf(limit))) {
+            while (cursor.moveToNext()) {
+                results.add(new QuizResult(
+                        cursor.getLong(cursor.getColumnIndexOrThrow(COL_HIST_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_HIST_CATEGORY)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_HIST_DIFFICULTY)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_HIST_TOTAL)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_HIST_CORRECT)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_HIST_INCORRECT)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_HIST_ACCURACY)),
+                        cursor.getLong(cursor.getColumnIndexOrThrow(COL_HIST_COMPLETED_AT))
+                ));
+            }
+        }
+        return results;
     }
 
     public UserProgress getUserProgress() {
@@ -295,6 +365,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             progValues.put(COL_PROG_TOTAL_ANSWERS, 0);
             progValues.put(COL_PROG_LAST_STUDY, System.currentTimeMillis());
             db.update(Constants.TABLE_PROGRESS, progValues, COL_PROG_ID + " = 1", null);
+            db.delete(Constants.TABLE_QUIZ_HISTORY, null, null);
 
             db.setTransactionSuccessful();
         } finally {
