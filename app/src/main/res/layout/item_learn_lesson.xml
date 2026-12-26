@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Cultural.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm_med">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_med_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/icon_container_size"
+                android:layout_height="@dimen/icon_container_size"
+                android:background="@drawable/bg_icon_circle"
+                android:contentDescription="@null"
+                android:padding="@dimen/spacing_small"
+                android:src="@drawable/ic_nav_learn_filled"
+                app:tint="@color/md_theme_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm_med"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_lesson_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Cultural.Title"
+                    tools:text="First Impressions Around the World" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxsmall"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_size_small"
+                        android:layout_height="@dimen/icon_size_small"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clock"
+                        app:tint="@color/md_theme_secondary" />
+
+                    <TextView
+                        android:id="@+id/tv_lesson_meta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_xsmall"
+                        android:textAppearance="@style/TextAppearance.Cultural.Caption"
+                        android:textColor="@color/md_theme_secondary"
+                        tools:text="Global • Beginner • 4 min" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_lesson_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:textAppearance="@style/TextAppearance.Cultural.Body"
+            tools:text="Explore bows, pressed palms, and verbal greetings." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_start_lesson"
+            style="@style/Widget.Cultural.Button.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm_med"
+            android:paddingStart="@dimen/spacing_med_lg"
+            android:paddingEnd="@dimen/spacing_med_lg"
+            android:text="@string/learn_start_lesson" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

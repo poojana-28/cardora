@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_option"
+    style="@style/Widget.Cultural.Card.Option"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_small">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/spacing_medium">
+
+        <TextView
+            android:id="@+id/tv_option_label"
+            android:layout_width="@dimen/option_badge_size"
+            android:layout_height="@dimen/option_badge_size"
+            android:background="@drawable/bg_option_label"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Cultural.Badge"
+            android:textColor="@color/md_theme_onPrimaryContainer"
+            android:textSize="@dimen/text_label_lg"
+            tools:text="A" />
+
+        <TextView
+            android:id="@+id/tv_option_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm_med"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.Cultural.BodyLarge"
+            tools:text="Hello / Good afternoon" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
