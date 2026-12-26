@@ -1,6 +1,7 @@
 package com.culturalflashcards.app.adapters;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -11,7 +12,10 @@ import com.culturalflashcards.app.models.LearnLesson;
 import com.culturalflashcards.app.utilities.CategoryIconMapper;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Reusable RecyclerView adapter for displaying categorized cultural learning cards.
@@ -23,6 +27,7 @@ public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.
     }
 
     private final List<LearnLesson> items = new ArrayList<>();
+    private final Set<Long> completedIds = new HashSet<>();
     private final OnLessonClickListener listener;
 
     public LearnLessonAdapter(OnLessonClickListener listener) {
@@ -37,6 +42,14 @@ public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.
         notifyDataSetChanged();
     }
 
+    public void setCompletedLessonIds(Set<Long> ids) {
+        completedIds.clear();
+        if (ids != null) {
+            completedIds.addAll(ids);
+        }
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public LessonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -47,7 +60,8 @@ public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull LessonViewHolder holder, int position) {
-        holder.bind(items.get(position), listener);
+        LearnLesson lesson = items.get(position);
+        holder.bind(lesson, completedIds.contains(lesson.getId()), listener);
     }
 
     @Override
@@ -64,10 +78,11 @@ public class LearnLessonAdapter extends RecyclerView.Adapter<LearnLessonAdapter.
             this.binding = binding;
         }
 
-        void bind(LearnLesson lesson, OnLessonClickListener listener) {
+        void bind(LearnLesson lesson, boolean completed, OnLessonClickListener listener) {
             binding.ivLessonIcon.setImageResource(
                     CategoryIconMapper.resolveIcon(lesson.getIconKey()));
             binding.tvLessonCategoryBadge.setText(lesson.getTopicCategory());
+            binding.tvLessonCompletedBadge.setVisibility(completed ? View.VISIBLE : View.GONE);
             binding.tvLessonTitle.setText(lesson.getTitle());
             binding.tvLessonMeta.setText(
                     lesson.getRegion() + " • " + lesson.getLevel()

@@ -67,10 +67,17 @@ public final class SampleDataProvider {
                 "How ancient architecture, stepwells, and oral storytellers preserve community history.",
                 "Every culture preserves its past in distinct ways—from carved stone monuments to living oral traditions passed down through generations.",
                 Arrays.asList(
-                        "In West Africa, Mande Griots preserve centuries of genealogy, poetry, and history through music and spoken word.",
-                        "In Gujarat, India, 11th-century stepwells like Rani ki Vav served as both water sanctuaries and sculpted community spaces.",
-                        "In the Andes, Inca record-keepers used knotted cords called Quipu to track censuses, harvests, and history."
+                        "Monumental sites often served practical daily needs alongside spiritual or civic roles.",
+                        "Oral historians carry genealogies and proverbs across centuries without relying on paper.",
+                        "Tactile systems like knotted cords encoded complex census and trade records."
                 ),
+                Arrays.asList(
+                        "Rani ki Vav (Gujarat, India): An 11th-century subterranean stepwell blending water conservation with intricate sculpture.",
+                        "Mande Griots (West Africa): Oral poets and musicians preserving centuries of community lineage.",
+                        "Inca Quipu (Andes): Dyed, knotted cords used by record-keepers to track harvests and censuses."
+                ),
+                "Many UNESCO heritage sites are still living community spaces rather than silent ruins.",
+                Arrays.asList(5L, 7L),
                 "Heritage lives in both physical landmarks and the voices of people who carry stories forward.",
                 4, "Beginner"));
 
@@ -80,10 +87,17 @@ public final class SampleDataProvider {
                 "Compare how communities celebrate light, springtime blossoms, water blessings, and ancestors.",
                 "Festivals bring families and neighbors together to mark seasonal shifts, honor loved ones, and share hope for the year ahead.",
                 Arrays.asList(
-                        "Diwali in India and the diaspora lights homes with clay diyas to symbolize wisdom and light over darkness.",
-                        "Día de Muertos in Mexico welcomes the memory of departed loved ones with marigold petals and family altars.",
-                        "Songkran in Thailand celebrates New Year in mid-April with respectful water blessings for elders."
+                        "Light symbolizes wisdom, renewal, and hope across many autumn and winter celebrations.",
+                        "Spring festivals often celebrate nature's rebirth through flowers, water, and outdoor gatherings.",
+                        "Remembrance holidays honor ancestors with joy, food, music, and storytelling."
                 ),
+                Arrays.asList(
+                        "Diwali (India & Diaspora): Families light clay diyas and share sweets to celebrate light over darkness.",
+                        "Día de Muertos (Mexico): Families build marigold-decorated ofrendas to remember loved ones joyfully.",
+                        "Songkran (Thailand): Mid-April New Year marked by gentle water blessings for elders."
+                ),
+                "In Korea, Chuseok families shape half-moon rice cakes (songpyeon) together under the autumn harvest moon.",
+                Arrays.asList(3L, 7L),
                 "Across continents, shared light, flowers, and water symbolize renewal and gratitude.",
                 5, "Beginner"));
 
@@ -93,10 +107,17 @@ public final class SampleDataProvider {
                 "Explore communal platters, tea rituals, and phrases of thanks before meals.",
                 "Food traditions reflect local climate, agriculture, and beliefs about generosity and community.",
                 Arrays.asList(
-                        "In Japan, saying 'Itadakimasu' before eating honors the cooks, farmers, and nature behind the meal.",
-                        "In Ethiopia and Eritrea, spongy teff Injera serves as both plate and utensil for sharing stews together.",
-                        "In India, a regional Thali balances sweet, sour, salty, and spiced dishes on a single platter."
+                        "Communal dining strengthens trust and equality around the table.",
+                        "Regional staple grains—rice, teff, wheat, maize—shape distinct breads and cooking vessels.",
+                        "Gratitude phrases before meals remind diners of the farmers, cooks, and nature involved."
                 ),
+                Arrays.asList(
+                        "Itadakimasu (Japan): Spoken before meals to thank cooks, farmers, and ingredients.",
+                        "Injera (Ethiopia & Eritrea): Spongy teff flatbread serving as both plate and utensil for shared stews.",
+                        "Thali (India): A balanced round platter combining sweet, sour, salty, and spiced regional dishes."
+                ),
+                "North African tagines use a conical clay lid that traps steam so stews stay tender with very little water.",
+                Arrays.asList(2L, 7L),
                 "Sharing a meal is one of the most universal ways cultures express welcome and belonging.",
                 4, "Beginner"));
 
@@ -106,10 +127,17 @@ public final class SampleDataProvider {
                 "Discover how Saris, Kimonos, Kente Cloth, and Hanbok express identity and artistry.",
                 "Traditional garments carry centuries of weaving knowledge, seasonal symbolism, and community pride.",
                 Arrays.asList(
-                        "Ghanaian Kente cloth encodes specific proverbs and historical meanings in its colors and geometric patterns.",
-                        "A Japanese Kimono is tailored with seasonal motifs and fastened with a woven sash called an obi.",
-                        "Korean Hanbok pairs a curved jacket (jeogori) with a flowing skirt or trousers in natural-dyed hues."
+                        "Colors, motifs, and weaves often indicate region, season, or ceremonial milestones.",
+                        "Unstitched and draped garments rely on precise folding and sashes rather than heavy tailoring.",
+                        "Handloom traditions support rural artisans and preserve natural dyeing techniques."
                 ),
+                Arrays.asList(
+                        "Kente Cloth (Ghana): Handwoven silk-cotton strips where each pattern encodes a proverb.",
+                        "Kimono (Japan): T-shaped robe secured with an obi sash and decorated with seasonal motifs.",
+                        "Hanbok (Korea): Features a curved jacket (jeogori) paired with flowing lines and natural dyes."
+                ),
+                "In Guatemala, a Maya woman's handwoven huipil features patterns that identify her specific home village.",
+                Arrays.asList(5L, 1L),
                 "Traditional clothing is wearable heritage—each weave and pattern tells a story.",
                 5, "Intermediate"));
 
@@ -119,10 +147,17 @@ public final class SampleDataProvider {
                 "Learn about Kintsugi, Portuguese Azulejos, Moroccan Zellige, and Madhubani painting.",
                 "Art and architecture turn everyday materials—clay, stone, wood, and natural dyes—into lasting cultural expressions.",
                 Arrays.asList(
-                        "Japanese Kintsugi repairs broken pottery with gold lacquer, honoring its history rather than hiding cracks.",
-                        "Moroccan Zellige fits hand-chiseled glazed terracotta pieces into intricate geometric courtyard patterns.",
-                        "Madhubani folk art from Bihar, India uses natural pigments and fine geometric borders."
+                        "Many traditional crafts emphasize harmony with natural materials and local climate.",
+                        "Geometric patterns often reflect mathematical precision alongside spiritual symbolism.",
+                        "Repairing and reusing objects can itself become a celebrated art form."
                 ),
+                Arrays.asList(
+                        "Kintsugi (Japan): Mends broken pottery with gold lacquer, honoring its history.",
+                        "Zellige (Morocco): Hand-chiseled glazed terracotta tiles fitted into geometric courtyard stars.",
+                        "Madhubani (Bihar, India): Folk painting created with twigs, brushes, and natural pigments."
+                ),
+                "Indonesian Batik artisans draw molten beeswax resist lines using a spouted copper pen called a canting.",
+                Arrays.asList(1L, 4L),
                 "Great craftsmanship turns patience, local materials, and care into timeless beauty.",
                 5, "Intermediate"));
 
@@ -132,10 +167,17 @@ public final class SampleDataProvider {
                 "Explore the West African Djembe, Portuguese Fado, and New Orleans Jazz.",
                 "Music and dance capture emotion, history, and celebration in ways words alone cannot.",
                 Arrays.asList(
-                        "The goblet-shaped Djembe drum from West Africa drives community dances and ceremonial storytelling.",
-                        "Portuguese Fado pairs expressive vocals with the 12-string guitar to convey 'saudade' (deep longing).",
-                        "Jazz emerged in early 20th-century New Orleans, uniting blues, ragtime, and improvisation."
+                        "Percussion instruments often serve as both musical accompaniment and community communication.",
+                        "Traditional songs preserve emotional memory and local dialects across generations.",
+                        "Cross-cultural encounters frequently give birth to vibrant new musical genres."
                 ),
+                Arrays.asList(
+                        "Djembe (West Africa): Goblet-shaped hand drum central to Mande rhythm and dance.",
+                        "Fado (Portugal): Expressive vocal tradition accompanied by the 12-string Portuguese guitar.",
+                        "Jazz (New Orleans, USA): Born from African American communities blending blues, ragtime, and improvisation."
+                ),
+                "Portuguese Fado is deeply tied to the word 'saudade'—a poetic feeling of bittersweet longing.",
+                Arrays.asList(1L, 7L),
                 "Every musical tradition carries the heartbeat and lived experience of its community.",
                 4, "Beginner"));
 
@@ -145,10 +187,17 @@ public final class SampleDataProvider {
                 "Understand Namaste, Ubuntu, Hygge, Fika, and respectful daily greetings.",
                 "Small daily habits—how we greet, host, pause, and listen—reveal what a culture values most.",
                 Arrays.asList(
-                        "Southern African Ubuntu ('I am because we are') centers compassion and shared responsibility.",
-                        "Swedish Fika and Danish Hygge remind people to slow down and connect warmly with others.",
-                        "Indian 'Atithi Devo Bhava' and Greek 'Philoxenia' elevate hospitality toward guests to a core virtue."
+                        "Greetings often express philosophical ideas about dignity, peace, and presence.",
+                        "Hospitality rituals treat the arrival of a guest as an honor rather than an inconvenience.",
+                        "Many societies build intentional daily pauses for rest and conversation."
                 ),
+                Arrays.asList(
+                        "Ubuntu (Southern Africa): 'I am because we are'—emphasizing shared humanity.",
+                        "Fika (Sweden) & Hygge (Denmark): Everyday rituals of slowing down and connecting warmly.",
+                        "Atithi Devo Bhava (India) & Philoxenia (Greece): Honoring guests with generous warmth."
+                ),
+                "In Zulu, the greeting 'Sawubona' ('We see you') is answered with 'Ngikhona' ('I am here').",
+                Arrays.asList(2L, 3L),
                 "Understanding everyday customs helps us greet every culture with curiosity and respect.",
                 5, "Beginner"));
 

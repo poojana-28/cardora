@@ -3,6 +3,9 @@ package com.culturalflashcards.app.utilities;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Lightweight wrapper over SharedPreferences for user settings.
  */
@@ -61,6 +64,28 @@ public class PreferenceManager {
 
     public int getChallengesCompletedCount() {
         return preferences.getInt(Constants.KEY_CHALLENGES_COMPLETED, 0);
+    }
+
+    public boolean isLessonCompleted(long lessonId) {
+        Set<String> completed = preferences.getStringSet(Constants.KEY_COMPLETED_LESSONS, null);
+        return completed != null && completed.contains(String.valueOf(lessonId));
+    }
+
+    public void setLessonCompleted(long lessonId, boolean isCompleted) {
+        Set<String> existing = preferences.getStringSet(Constants.KEY_COMPLETED_LESSONS, null);
+        Set<String> updated = existing == null ? new HashSet<>() : new HashSet<>(existing);
+        String key = String.valueOf(lessonId);
+        if (isCompleted) {
+            updated.add(key);
+        } else {
+            updated.remove(key);
+        }
+        preferences.edit().putStringSet(Constants.KEY_COMPLETED_LESSONS, updated).apply();
+    }
+
+    public int getCompletedLessonsCount() {
+        Set<String> completed = preferences.getStringSet(Constants.KEY_COMPLETED_LESSONS, null);
+        return completed == null ? 0 : completed.size();
     }
 
     /**

@@ -26,6 +26,7 @@ public final class Constants {
     public static final String KEY_LAST_CHALLENGE_DATE = "last_challenge_date";
     public static final String KEY_LAST_CHALLENGE_POINTS = "last_challenge_points";
     public static final String KEY_CHALLENGES_COMPLETED = "challenges_completed";
+    public static final String KEY_COMPLETED_LESSONS = "completed_lessons";
 
     // Navigation tags
     public static final String NAV_HOME = "nav_home";

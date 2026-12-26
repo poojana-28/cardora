@@ -125,10 +125,18 @@
     <!-- Learn -->
     <string name="learn_header">Explore bite-sized cultural guides by topic</string>
     <string name="learn_start_lesson">Read Guide</string>
-    <string name="learn_detail_overview">Overview</string>
-    <string name="learn_detail_highlights">Key Cultural Highlights</string>
+    <string name="learn_detail_overview">Introduction</string>
+    <string name="learn_detail_highlights">Important Facts</string>
+    <string name="learn_detail_examples">Cultural Examples</string>
+    <string name="learn_detail_interesting">Interesting Information</string>
+    <string name="learn_detail_related_topics">Related Topics</string>
+    <string name="learn_detail_related_cards">Related Flashcards</string>
     <string name="learn_detail_takeaway">Cultural Takeaway</string>
-    <string name="learn_detail_practice_cards">Practice Related Flashcards</string>
+    <string name="learn_detail_practice_cards">Open Full Flashcard Deck</string>
+    <string name="learn_mark_completed">Mark as Completed</string>
+    <string name="learn_completed_badge">Completed</string>
+    <string name="learn_marked_completed_msg">Marked as completed!</string>
+    <string name="learn_marked_incomplete_msg">Marked as not completed.</string>
 
     <!-- Profile -->
     <string name="profile_stats_title">Study Statistics</string>

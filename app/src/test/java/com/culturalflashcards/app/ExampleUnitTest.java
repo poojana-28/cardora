@@ -135,6 +135,9 @@ public class ExampleUnitTest {
             assertFalse(lesson.getTopicCategory().isEmpty());
             assertFalse(lesson.getOverview().isEmpty());
             assertFalse(lesson.getKeyPoints().isEmpty());
+            assertFalse(lesson.getCulturalExamples().isEmpty());
+            assertFalse(lesson.getInterestingInfo().isEmpty());
+            assertFalse(lesson.getRelatedLessonIds().isEmpty());
             assertFalse(lesson.getTakeaway().isEmpty());
         }
         assertFalse(SampleDataProvider.getDailyFacts().isEmpty());

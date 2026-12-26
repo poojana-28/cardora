@@ -18,6 +18,7 @@ import com.culturalflashcards.app.models.LearnLesson;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -50,7 +51,33 @@ public class LearnFragment extends BaseFragment<FragmentLearnBinding> {
 
         allLessons = getRepository().getLessons();
         buildCategoryChips();
+        refreshCompletedState();
         filterLessons();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (isBindingAvailable() && isVisible()) {
+            refreshCompletedState();
+        }
+    }
+
+    @Override
+    public void onTabSelected() {
+        if (isBindingAvailable()) {
+            refreshCompletedState();
+        }
+    }
+
+    private void refreshCompletedState() {
+        Set<Long> completedIds = new HashSet<>();
+        for (LearnLesson lesson : allLessons) {
+            if (getPreferenceManager().isLessonCompleted(lesson.getId())) {
+                completedIds.add(lesson.getId());
+            }
+        }
+        adapter.setCompletedLessonIds(completedIds);
     }
 
     @Override
