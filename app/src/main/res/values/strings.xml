@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cultural Flashcards</string>
+    <string name="app_name">Cardora</string>
     <string name="splash_tagline">Explore cultures, one card at a time</string>
     <string name="splash_footer_label">GLOBAL LEARNING COMPANION</string>
 

@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Cultural Flashcards"
+rootProject.name = "Cardora"
 include ':app'
