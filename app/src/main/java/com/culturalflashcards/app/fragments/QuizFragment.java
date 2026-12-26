@@ -23,11 +23,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Interactive multiple-choice quiz generated from the stored cultural flashcards.
+ * Interactive Quiz section featuring an introduction/setup screen (category, difficulty,
+ * question count, instructions) followed by the active multiple-choice quiz and score summary.
  */
 public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
 
-    private static final int QUIZ_LENGTH = 5;
+    private static final int DEFAULT_QUESTION_COUNT = 5;
 
     private QuizOptionAdapter optionAdapter;
     private final List<QuizQuestion> questions = new ArrayList<>();
@@ -35,6 +36,7 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
     private int score;
     private long selectedCategoryId;
     private int selectedDifficulty;
+    private int selectedQuestionCount = DEFAULT_QUESTION_COUNT;
 
     @NonNull
     @Override
@@ -49,14 +51,32 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         getBinding().rvQuizOptions.setLayoutManager(new LinearLayoutManager(requireContext()));
         getBinding().rvQuizOptions.setAdapter(optionAdapter);
 
+        getBinding().btnStartQuiz.setOnClickListener(v -> startNewQuiz());
         getBinding().btnQuizNext.setOnClickListener(v -> moveToNextQuestion());
         getBinding().btnQuizRestart.setOnClickListener(v -> startNewQuiz());
+        getBinding().btnQuizChangeSetup.setOnClickListener(v -> showSetupScreen());
+        getBinding().btnQuizResultSetup.setOnClickListener(v -> showSetupScreen());
 
-        buildFilterChips();
-        startNewQuiz();
+        buildSetupChips();
+        updateAvailableCardsBadge();
+        showSetupScreen();
     }
 
-    private void buildFilterChips() {
+    @Override
+    public void onTabSelected() {
+        if (isBindingAvailable() && getBinding().layoutQuizSetup.getVisibility() == View.VISIBLE) {
+            updateAvailableCardsBadge();
+        }
+    }
+
+    @Override
+    public void onTabReselected() {
+        if (isBindingAvailable()) {
+            getBinding().scrollQuiz.smoothScrollTo(0, 0);
+        }
+    }
+
+    private void buildSetupChips() {
         getBinding().chipGroupQuizCategory.removeAllViews();
         addCategoryChip(0L, getString(R.string.flashcard_filter_all));
         for (CultureCategory category : getRepository().getCategories()) {
@@ -68,13 +88,18 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         addDifficultyChip(Flashcard.DIFFICULTY_EASY, getString(R.string.flashcard_difficulty_easy));
         addDifficultyChip(Flashcard.DIFFICULTY_MEDIUM, getString(R.string.flashcard_difficulty_medium));
         addDifficultyChip(Flashcard.DIFFICULTY_HARD, getString(R.string.flashcard_difficulty_hard));
+
+        getBinding().chipGroupQuizCount.removeAllViews();
+        addQuestionCountChip(5, getString(R.string.quiz_count_5));
+        addQuestionCountChip(10, getString(R.string.quiz_count_10));
+        addQuestionCountChip(15, getString(R.string.quiz_count_15));
     }
 
     private void addCategoryChip(long categoryId, String label) {
         Chip chip = createStyledChip(label, categoryId == selectedCategoryId);
         chip.setOnClickListener(v -> {
             selectedCategoryId = categoryId;
-            startNewQuiz();
+            updateAvailableCardsBadge();
         });
         getBinding().chipGroupQuizCategory.addView(chip);
     }
@@ -83,9 +108,15 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         Chip chip = createStyledChip(label, difficulty == selectedDifficulty);
         chip.setOnClickListener(v -> {
             selectedDifficulty = difficulty;
-            startNewQuiz();
+            updateAvailableCardsBadge();
         });
         getBinding().chipGroupQuizDifficulty.addView(chip);
+    }
+
+    private void addQuestionCountChip(int count, String label) {
+        Chip chip = createStyledChip(label, count == selectedQuestionCount);
+        chip.setOnClickListener(v -> selectedQuestionCount = count);
+        getBinding().chipGroupQuizCount.addView(chip);
     }
 
     private Chip createStyledChip(String label, boolean checked) {
@@ -101,24 +132,45 @@ public class QuizFragment extends BaseFragment<FragmentQuizBinding> {
         return chip;
     }
 
+    private void updateAvailableCardsBadge() {
+        if (!isBindingAvailable()) {
+            return;
+        }
+        int available = getRepository()
+                .filterFlashcards(selectedCategoryId, false, selectedDifficulty, null)
+                .size();
+        getBinding().tvQuizAvailableCount.setText(available + " cards ready");
+        getBinding().btnStartQuiz.setEnabled(available > 0);
+        getBinding().btnStartQuiz.setAlpha(available > 0 ? 1f : 0.5f);
+    }
+
+    private void showSetupScreen() {
+        if (!isBindingAvailable()) {
+            return;
+        }
+        updateAvailableCardsBadge();
+        getBinding().layoutQuizSetup.setVisibility(View.VISIBLE);
+        getBinding().layoutQuizContent.setVisibility(View.GONE);
+        getBinding().cardQuizResult.setVisibility(View.GONE);
+        getBinding().scrollQuiz.smoothScrollTo(0, 0);
+    }
+
     private void startNewQuiz() {
         if (!isBindingAvailable()) {
             return;
         }
         questions.clear();
         questions.addAll(getRepository().buildQuizQuestions(
-                selectedCategoryId, selectedDifficulty, QUIZ_LENGTH));
+                selectedCategoryId, selectedDifficulty, selectedQuestionCount));
         currentIndex = 0;
         score = 0;
 
         if (questions.isEmpty()) {
-            getBinding().layoutQuizContent.setVisibility(View.GONE);
-            getBinding().cardQuizResult.setVisibility(View.GONE);
-            getBinding().tvQuizEmpty.setVisibility(View.VISIBLE);
+            UiUtils.showSnackbar(getBinding().getRoot(), getString(R.string.quiz_no_matching_cards));
             return;
         }
 
-        getBinding().tvQuizEmpty.setVisibility(View.GONE);
+        getBinding().layoutQuizSetup.setVisibility(View.GONE);
         getBinding().cardQuizResult.setVisibility(View.GONE);
         getBinding().layoutQuizContent.setVisibility(View.VISIBLE);
         renderCurrentQuestion();

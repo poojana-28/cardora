@@ -70,9 +70,23 @@
 
     <!-- Quiz -->
     <string name="quiz_header">Test your cultural knowledge</string>
+    <string name="quiz_intro_badge">CULTURAL CHALLENGE</string>
+    <string name="quiz_intro_title">Cultural Knowledge Quiz</string>
+    <string name="quiz_intro_subtitle">Customize your session by choosing a cultural deck, difficulty level, and question count.</string>
+    <string name="quiz_setup_category">Select Category</string>
+    <string name="quiz_setup_difficulty">Difficulty Level</string>
+    <string name="quiz_setup_count">Number of Questions</string>
+    <string name="quiz_count_5">5 Questions</string>
+    <string name="quiz_count_10">10 Questions</string>
+    <string name="quiz_count_15">15 Questions</string>
+    <string name="quiz_instructions_title">How It Works</string>
+    <string name="quiz_instructions_body">• Choose the best meaning for each cultural term or tradition.\n• Instant explanations help you learn after every answer.\n• Your completed quizzes and accuracy update your Profile stats.</string>
+    <string name="quiz_start_button">Start Quiz</string>
+    <string name="quiz_change_setup">Change Setup</string>
+    <string name="quiz_no_matching_cards">No flashcards match this category and difficulty yet. Try choosing Any Level or another category.</string>
     <string name="quiz_next">Next Question</string>
     <string name="quiz_finish">Finish Quiz</string>
-    <string name="quiz_restart">Start New Quiz</string>
+    <string name="quiz_restart">Play Again</string>
     <string name="quiz_correct_prefix">Correct! </string>
     <string name="quiz_incorrect_prefix">Not quite. </string>
     <string name="quiz_complete_title">Quiz Complete!</string>
